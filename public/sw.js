@@ -1,5 +1,5 @@
-const CACHE = 'bravokurt-shell-v5';
-const CORE = ['/', '/manifest.webmanifest', '/favicon.svg', '/icon.svg', '/social-preview.svg'];
+const CACHE = 'bravokurt-shell-v8';
+const CORE = ['/', '/manifest.webmanifest', '/favicon.svg', '/icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -20,10 +20,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
-
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-
   if (request.mode === 'navigate' || url.pathname === '/') {
     event.respondWith(
       fetch(request)
@@ -37,7 +35,6 @@ self.addEventListener('fetch', event => {
     );
     return;
   }
-
   event.respondWith(
     caches.match(request).then(cached => cached || fetch(request).then(response => {
       if (!response.ok) return response;
