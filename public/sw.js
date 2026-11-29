@@ -24,31 +24,28 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Always ask the network for the document first so deployed HTML updates
-  // are not hidden behind an old cached homepage.
+  // Network-first documents prevent an old cached homepage hiding deployments.
   if (request.mode === 'navigate' || url.pathname === '/') {
     event.respondWith(
       fetch(request)
         .then(response => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE).then(cache => cache.put(request, copy));
-          }
-          return response;
+          if (!response.ok) return response;
+          return caches.open(CACHE)
+            .then(cache => cache.put(request, response.clone()))
+            .then(() => response);
         })
         .catch(async () => (await caches.match(request)) || caches.match('/'))
     );
     return;
   }
 
-  // Vite assets are content-hashed. Cache them for offline reloads.
+  // Vite assets are content-hashed, so cache-first is safe for offline reloads.
   event.respondWith(
     caches.match(request).then(cached => cached || fetch(request).then(response => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE).then(cache => cache.put(request, copy));
-      }
-      return response;
+      if (!response.ok) return response;
+      return caches.open(CACHE)
+        .then(cache => cache.put(request, response.clone()))
+        .then(() => response);
     }))
   );
 });
