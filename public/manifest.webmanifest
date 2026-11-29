@@ -2,7 +2,7 @@
   "id": "/",
   "name": "BravoKurt Football",
   "short_name": "BravoKurt",
-  "description": "Live football scores, fixtures, results and match details — all in one place. Follow the game with BravoKurt.",
+  "description": "Live football scores, fixtures, results and match details — all in one place. Follow every match with BravoKurt.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
