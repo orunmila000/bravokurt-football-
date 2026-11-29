@@ -12,12 +12,12 @@ const time=d=>fmt(d,{hour:'2-digit',minute:'2-digit',hour12:false})+' WAT';
 const arr=v=>Array.isArray(v)?v:[];
 const first=(...v)=>v.find(x=>x!==undefined&&x!==null&&x!=='');
 function normalize(m,source='SportScore'){
- const homeObj=m.home||m.homeTeam||m.team1||m.teams?.home||{},awayObj=m.away||m.awayTeam||m.team2||m.teams?.away||{};
- const home=first(m.home_team?.name,m.home_team?.team_name,m.homeTeam?.name,m.home?.name,m.team1?.name,m.team1?.teamName,m.teams?.home?.name,typeof m.home==='string'?m.home:null,'Home');
- const away=first(m.away_team?.name,m.away_team?.team_name,m.awayTeam?.name,m.away?.name,m.team2?.name,m.team2?.teamName,m.teams?.away?.name,typeof m.away==='string'?m.away:null,'Away');
+ const homeObj=m.home||m.home_team||m.homeTeam||m.team1||m.teams?.home||{},awayObj=m.away||m.away_team||m.awayTeam||m.team2||m.teams?.away||{};
+ const home=first(m.home_team?.name,m.home_team?.team_name,typeof m.home_team==='string'?m.home_team:null,m.homeTeam?.name,m.home?.name,m.team1?.name,m.team1?.teamName,m.teams?.home?.name,typeof m.home==='string'?m.home:null,'Home');
+ const away=first(m.away_team?.name,m.away_team?.team_name,typeof m.away_team==='string'?m.away_team:null,m.awayTeam?.name,m.away?.name,m.team2?.name,m.team2?.teamName,m.teams?.away?.name,typeof m.away==='string'?m.away:null,'Away');
  const so=typeof m.status==='object'?(m.status||{}):{},rawStatus=String(first(so.short,so.long,m.match_status,m.state,typeof m.status==='string'?m.status:'')).toLowerCase();
  const halfTime=/(half.?time|halftime|\bht\b|break)/.test(rawStatus),finished=/(finished|full.?time|\bft\b|complete|ended)/.test(rawStatus)||m.matchIsFinished===true;
- const live=/(live|in[._ -]?play|started|\b1h\b|\b2h\b|extra[._ -]?time|penalty[._ -]?shootout|1st[ _-]?half|2nd[ _-]?half|first[ _-]?half|second[ _-]?half)/.test(rawStatus)||m.is_live===true||m.live===true||halfTime;
+ const live=/(live|in[._ -]?(play|progress)|started|\b1h\b|\b2h\b|extra[._ -]?time|penalty[._ -]?shootout|1st[ _-]?half|2nd[ _-]?half|first[ _-]?half|second[ _-]?half)/.test(rawStatus)||m.is_live===true||m.live===true||halfTime;
  const sc=m.score||m.scores||{},rawKickoff=first(m.kickoff_utc,m.kickoff,m.start_time,m.date,m.matchDateTime,m.fixture?.date,m.start?.date,typeof m.time==='string'?m.time:null,m.timestamp),kickoff=typeof rawKickoff==='number'?new Date(rawKickoff<1000000000000?rawKickoff*1000:rawKickoff).toISOString():rawKickoff;
  const hs=first(sc.live?.home,sc.current?.home,sc.fulltime?.home,sc.full_time?.home,sc.final?.home,sc.home?.total,sc.home?.goals,sc.home,m.result?.home,m.home_score,m.homeScore,m.goals?.home,m.matchResults?.find?.(r=>r.resultTypeID===2)?.pointsTeam1);
  const as=first(sc.live?.away,sc.current?.away,sc.fulltime?.away,sc.full_time?.away,sc.final?.away,sc.away?.total,sc.away?.goals,sc.away,m.result?.away,m.away_score,m.awayScore,m.goals?.away,m.matchResults?.find?.(r=>r.resultTypeID===2)?.pointsTeam2);
@@ -35,7 +35,7 @@ async function getCachedJSON(url,ttl=30*60*1000){
  return data;
 }
 function getSportMatches(data){
- const candidates=[data?.matches,data?.fixtures,data?.results,data?.data?.matches,data?.data?.fixtures,data?.data?.results,data?.data,data?.items];
+ const candidates=[Array.isArray(data)?data:null,data?.matches,data?.fixtures,data?.results,data?.data?.matches,data?.data?.fixtures,data?.data?.results,data?.data?.items,data?.data,data?.items];
  const rows=candidates.find(Array.isArray)||[];
  return rows.map(m=>normalize(m,'SportScore'));
 }
