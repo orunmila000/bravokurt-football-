@@ -17,7 +17,7 @@ function normalize(m,source='SportScore'){
  const away=first(m.away_team,m.awayTeam?.name,m.away?.name,m.team2?.name,m.team2?.teamName,m.teams?.away?.name,typeof m.away==='string'?m.away:null,'Away');
  const so=typeof m.status==='object'?(m.status||{}):{},rawStatus=String(first(so.short,so.long,m.match_status,m.state,typeof m.status==='string'?m.status:'')).toLowerCase();
  const halfTime=/(half.?time|halftime|\bht\b|break)/.test(rawStatus),finished=/(finished|full.?time|\bft\b|complete|ended)/.test(rawStatus)||m.matchIsFinished===true;
- const live=/(live|in.play|1h|2h|extra.time|penalty.shootout|1st half|2nd half)/.test(rawStatus)||m.is_live===true||m.live===true||halfTime;
+ const live=/(live|in.play|1h|2h|extra.time|penalty.shootout|1st[ _-]?half|2nd[ _-]?half|first[ _-]?half|second[ _-]?half)/.test(rawStatus)||m.is_live===true||m.live===true||halfTime;
  const sc=m.score||m.scores||{},rawKickoff=first(m.kickoff_utc,m.kickoff,m.start_time,m.date,m.matchDateTime,m.fixture?.date,m.start?.date,typeof m.time==='string'?m.time:null,m.timestamp),kickoff=typeof rawKickoff==='number'?new Date(rawKickoff<1000000000000?rawKickoff*1000:rawKickoff).toISOString():rawKickoff;
  const hs=first(sc.live?.home,sc.current?.home,sc.fulltime?.home,sc.full_time?.home,sc.final?.home,sc.home?.total,sc.home?.goals,sc.home,m.result?.home,m.home_score,m.homeScore,m.goals?.home,m.matchResults?.find?.(r=>r.resultTypeID===2)?.pointsTeam1);
  const as=first(sc.live?.away,sc.current?.away,sc.fulltime?.away,sc.full_time?.away,sc.final?.away,sc.away?.total,sc.away?.goals,sc.away,m.result?.away,m.away_score,m.awayScore,m.goals?.away,m.matchResults?.find?.(r=>r.resultTypeID===2)?.pointsTeam2);
@@ -200,11 +200,11 @@ document.querySelectorAll('[data-league]').forEach(b=>b.addEventListener('click'
 document.querySelectorAll('[data-scorer]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-scorer]').forEach(x=>x.classList.toggle('active',x===b));loadScorers(b.dataset.scorer)}));
 function closeModal(){$('#matchModal').hidden=true;document.body.classList.remove('modal-open')}
 $('#closeMatch').addEventListener('click',closeModal);$('#matchModal').addEventListener('click',e=>{if(e.target===$('#matchModal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-function shiftDate(n){state.date=new Date(state.date);state.date.setDate(state.date.getDate()+n);load()}
+function shiftDate(n){const [y,m,d]=dateKey(state.date).split('-').map(Number);state.date=new Date(Date.UTC(y,m-1,d+n,12));load()}
 $('#prevDate').addEventListener('click',()=>shiftDate(-1));
 $('#nextDate').addEventListener('click',()=>shiftDate(1));
 $('#todayBtn').addEventListener('click',()=>{state.date=new Date();load()});
-$('#dateInput').addEventListener('change',e=>{if(e.target.value){state.date=new Date(e.target.value+'T12:00:00');load()}});
+$('#dateInput').addEventListener('change',e=>{if(e.target.value){state.date=new Date(e.target.value+'T12:00:00Z');load()}});
 document.querySelectorAll('[data-date-offset]').forEach(b=>b.addEventListener('click',()=>{
  const offset=Number(b.dataset.dateOffset);state.date=new Date();state.date.setDate(state.date.getDate()+offset);load();
 }));
