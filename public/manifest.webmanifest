@@ -2,10 +2,18 @@
   "id": "/",
   "name": "BravoKurt Football",
   "short_name": "BravoKurt",
-  "description": "Live match centre, fixtures, results and football stories.",
+  "description": "Live football scores, fixtures, results and match details.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#07110f",
-  "theme_color": "#07110f"
+  "theme_color": "#07110f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
