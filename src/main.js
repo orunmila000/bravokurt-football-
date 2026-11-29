@@ -35,7 +35,30 @@ async function loadOpenDate(date){const year=new Date(date+'T12:00:00').getFullY
  const groups=await Promise.all(unique.map(async l=>{try{return await getJSON(OPEN+'/getmatchdata/'+encodeURIComponent(l.leagueShortcut)+'/'+season)}catch{return []}}));
  return groups.flat().filter(m=>m.matchDateTime&&dateKey(m.matchDateTime)===date).map(m=>normalize(m,'OpenLigaDB'));
 }
-function status(m){const s=m._rawStatus||'';if(m._halfTime||/half.?time|halftime|\bht\b/.test(s))return 'HT';if(/penalty.shootout|\bpens\b/.test(s))return 'PEN';if(/extra.time.*half|\bet1\b/.test(s))return 'ET 1H';if(/extra.time.*2|\bet2\b/.test(s))return 'ET 2H';if(m._finished)return 'FT';if(m._live){if(/2nd half|second half|\b2h\b/.test(s))return '2H';if(/1st half|first half|\b1h\b/.test(s))return '1H';return 'LIVE'}if(m._date&&new Date(m._date)>Date.now())return time(m._date);if(m._date&&new Date(m._date)<Date.now())return '—';return 'TBD'}
+function minuteLabel(value){
+ if(value===undefined||value===null||value==='')return '';
+ if(typeof value==='object')return String(first(value.display,value.minute,value.elapsed,value.time,''));
+ const s=String(value).trim();
+ if(/^\d{1,3}$/.test(s))return s+'′';
+ return s.replace(/minutes?/i,'′').replace(/mins?/i,'′');
+}
+function status(m){
+ const s=String(m._rawStatus||'').toLowerCase();
+ if(m._halfTime||/half.?time|halftime|\bht\b|break/.test(s))return 'HT';
+ if(/penalty.shootout|penalties|\bpens\b|\bpen\b/.test(s))return 'PEN';
+ if(/extra.?time.*(first|1st|half)|\bet1\b/.test(s))return 'ET 1H';
+ if(/extra.?time.*(second|2nd|2)|\bet2\b/.test(s))return 'ET 2H';
+ if(/extra.?time/.test(s))return 'ET';
+ if(m._finished)return 'FT';
+ if(m._live){
+  if(/2nd half|second half|\b2h\b/.test(s))return '2H';
+  if(/1st half|first half|\b1h\b/.test(s))return '1H';
+  return 'LIVE';
+ }
+ if(m._date&&new Date(m._date)>Date.now())return time(m._date);
+ if(m._date&&new Date(m._date)<=Date.now())return 'FT?';
+ return 'TBC';
+}
 function score(m){if(m._hs!==undefined&&m._as!==undefined)return esc(m._hs)+' – '+esc(m._as);return '— : —'}
 function crest(src,name){return src?'<img class="team-crest" src="'+esc(src)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;team-badge&quot;>'+esc(String(name||'FC').slice(0,2).toUpperCase())+'</span>\'">':'<span class="team-badge">'+esc(String(name||'FC').slice(0,2).toUpperCase())+'</span>'}
 function statusClass(m){return m._live?'live':m._finished?'finished':m._date&&new Date(m._date)>Date.now()?'upcoming':'unconfirmed'}
