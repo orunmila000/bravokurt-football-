@@ -24,6 +24,16 @@ function normalize(m,source='SportScore'){
  return {...m,_source:source,_home:String(home),_away:String(away),_homeLogo:first(homeObj.logo,homeObj.crest,homeObj.image,m.home_logo,m.homeTeamLogo,m.team1?.logo,m.teams?.home?.logo),_awayLogo:first(awayObj.logo,awayObj.crest,awayObj.image,m.away_logo,m.awayTeamLogo,m.team2?.logo,m.teams?.away?.logo),_league:first(m.competition?.name,m.competition_name,m.league?.name,typeof m.league==='string'?m.league:null,m.leagueName,m.tournament?.name,'Football'),_leagueLogo:first(m.competition?.logo,m.league?.logo,m.competition_logo),_leagueSlug:first(m.competition?.slug,m.league?.slug,m.competition_slug,m.leagueSlug),_date:kickoff,_rawStatus:rawStatus,_live:live,_halfTime:halfTime,_finished:finished,_hs:hs,_as:as,_slug:first(m.slug,m.match_slug,m.id_slug,m.fixture?.slug),_minute:first(m.minute,m.elapsed,m.time?.elapsed,so.elapsed,m.elapsed_time,m.clock),_id:first(m.id,m.match_id,m.matchID,m.fixture?.id),_events:arr(m.timeline||m.events||m.goals)};
 }
 async function getJSON(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+async function getCachedJSON(url,ttl=30*60*1000){
+ const key='bravokurt-football:api-cache:'+url;
+ try{
+  const cached=JSON.parse(localStorage.getItem(key)||'null');
+  if(cached&&Date.now()-cached.savedAt<ttl)return cached.data;
+ }catch(e){console.warn('API cache read failed',e)}
+ const data=await getJSON(url);
+ try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),data}))}catch(e){console.warn('API cache write failed',e)}
+ return data;
+}
 function getSportMatches(data){return arr(data.matches||data.data?.matches||data.data||data.results||data.fixtures).map(m=>normalize(m));}
 async function loadLive(){try{const data=await getJSON(SPORT+'/matches/?sport=football&limit=50');return getSportMatches(data).filter(m=>m._live)}catch(e){console.warn('Live feed unavailable',e);return null}}
 async function loadSportDate(date){
@@ -31,11 +41,19 @@ async function loadSportDate(date){
  catch(e){console.warn('SportScore date fixtures unavailable',e);return null}
 }
 async function loadOpenDate(date){const year=new Date(date+'T12:00:00').getFullYear();const season=new Date(date+'T12:00:00').getMonth()<6?year-1:year;
- const catalog=await getJSON(OPEN+'/getavailableleagues/'+season);
+ const catalog=await getCachedJSON(OPEN+'/getavailableleagues/'+season,6*60*60*1000);
  const leagues=arr(catalog).filter(l=>String(l.sport?.sportName||'').toLowerCase().includes('fußball')||String(l.sport?.sportName||'').toLowerCase().includes('football'));
  const selected=leagues.filter(l=>/premier|bundesliga|la liga|serie a|ligue 1|champions league|europa league|eredivisie|primeira|mls|afcon|world cup|fa cup|copa|ligue|super league/i.test(l.leagueName||''));
  const unique=[...new Map(selected.map(l=>[l.leagueShortcut,l])).values()].slice(0,24);
- const groups=await Promise.all(unique.map(async l=>{try{return await getJSON(OPEN+'/getmatchdata/'+encodeURIComponent(l.leagueShortcut)+'/'+season)}catch{return []}}));
+ const groups=[];
+ // Keep archive traffic modest and reuse season data when the user moves between dates.
+ for(let i=0;i<unique.length;i+=6){
+  const batch=await Promise.all(unique.slice(i,i+6).map(async l=>{
+   try{return await getCachedJSON(OPEN+'/getmatchdata/'+encodeURIComponent(l.leagueShortcut)+'/'+season,30*60*1000)}
+   catch(e){console.warn('OpenLigaDB league unavailable',l.leagueShortcut,e);return []}
+  }));
+  groups.push(...batch);
+ }
  return groups.flat().filter(m=>m.matchDateTime&&dateKey(m.matchDateTime)===date).map(m=>normalize(m,'OpenLigaDB'));
 }
 function minuteLabel(value){
