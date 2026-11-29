@@ -26,7 +26,10 @@ function normalize(m,source='SportScore'){
 async function getJSON(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 function getSportMatches(data){return arr(data.matches||data.data?.matches||data.data||data.results||data.fixtures).map(m=>normalize(m));}
 async function loadLive(){try{const data=await getJSON(SPORT+'/matches/?sport=football&limit=50');return getSportMatches(data).filter(m=>m._live)}catch(e){console.warn('Live feed unavailable',e);return null}}
-async function loadSportDate(date){try{const data=await getJSON(SPORT+'/matches/?sport=football&limit=50');return getSportMatches(data).map(m=>normalize(m,'SportScore')).filter(m=>m._date&&dateKey(m._date)===date)}catch(e){console.warn('SportScore date fixtures unavailable',e);return null}}
+async function loadSportDate(date){
+ try{const data=await getJSON(SPORT+'/matches/?sport=football&limit=100');return getSportMatches(data).filter(m=>m._date&&dateKey(m._date)===date)}
+ catch(e){console.warn('SportScore date fixtures unavailable',e);return null}
+}
 async function loadOpenDate(date){const year=new Date(date+'T12:00:00').getFullYear();const season=new Date(date+'T12:00:00').getMonth()<6?year-1:year;
  const catalog=await getJSON(OPEN+'/getavailableleagues/'+season);
  const leagues=arr(catalog).filter(l=>String(l.sport?.sportName||'').toLowerCase().includes('fußball')||String(l.sport?.sportName||'').toLowerCase().includes('football'));
@@ -123,9 +126,11 @@ async function load(){
    $('#matchGrid').innerHTML='<div class="loading-card"><span class="loader"></span><p>Loading real football records…</p></div>';
   }
   // One SportScore request supplies both live and recent matches; avoid the old duplicate fetch.
-  const sportDay=await loadSportDate(date);
-  const archive=(!sportDay||!sportDay.length)&&!today?await loadOpenDate(date).catch(()=>[]):[];
-  const day=sportDay&&sportDay.length?sportDay:archive;
+  const [sportDay,archive]=await Promise.all([
+   loadSportDate(date),
+   loadOpenDate(date).catch(e=>{console.warn('Historical/scheduled archive unavailable',e);return []})
+  ]);
+  const day=[...(sportDay||[]),...archive];
   const merged=new Map();
   for(const m of day){
    const k=String(m._id||m._slug||m._home+'-'+m._away+'-'+m._date);
