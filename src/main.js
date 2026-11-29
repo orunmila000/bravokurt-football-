@@ -208,7 +208,10 @@ $('#nextDate').addEventListener('click',()=>shiftDate(1));
 $('#todayBtn').addEventListener('click',()=>{state.date=new Date();load()});
 $('#dateInput').addEventListener('change',e=>{if(e.target.value){state.date=new Date(e.target.value+'T12:00:00Z');load()}});
 document.querySelectorAll('[data-date-offset]').forEach(b=>b.addEventListener('click',()=>{
- const offset=Number(b.dataset.dateOffset);shiftDate(offset);
+ const offset=Number(b.dataset.dateOffset);
+ const [year,month,day]=dateKey(new Date()).split('-').map(Number);
+ state.date=new Date(Date.UTC(year,month-1,day+offset,12));
+ load();
 }));
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{state.filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
 document.querySelectorAll('[data-filter-link]').forEach(a=>a.addEventListener('click',()=>{state.filter=a.dataset.filterLink;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter===state.filter));render()}));
