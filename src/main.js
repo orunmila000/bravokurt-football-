@@ -13,15 +13,15 @@ const arr=v=>Array.isArray(v)?v:[];
 const first=(...v)=>v.find(x=>x!==undefined&&x!==null&&x!=='');
 function normalize(m,source='SportScore'){
  const homeObj=m.home||m.homeTeam||m.team1||m.teams?.home||{},awayObj=m.away||m.awayTeam||m.team2||m.teams?.away||{};
- const home=first(m.home_team,m.homeTeam?.name,m.home?.name,m.team1?.name,m.team1?.teamName,m.teams?.home?.name,typeof m.home==='string'?m.home:null,'Home');
- const away=first(m.away_team,m.awayTeam?.name,m.away?.name,m.team2?.name,m.team2?.teamName,m.teams?.away?.name,typeof m.away==='string'?m.away:null,'Away');
+ const home=first(m.home_team?.name,m.home_team?.team_name,m.homeTeam?.name,m.home?.name,m.team1?.name,m.team1?.teamName,m.teams?.home?.name,typeof m.home==='string'?m.home:null,'Home');
+ const away=first(m.away_team?.name,m.away_team?.team_name,m.awayTeam?.name,m.away?.name,m.team2?.name,m.team2?.teamName,m.teams?.away?.name,typeof m.away==='string'?m.away:null,'Away');
  const so=typeof m.status==='object'?(m.status||{}):{},rawStatus=String(first(so.short,so.long,m.match_status,m.state,typeof m.status==='string'?m.status:'')).toLowerCase();
  const halfTime=/(half.?time|halftime|\bht\b|break)/.test(rawStatus),finished=/(finished|full.?time|\bft\b|complete|ended)/.test(rawStatus)||m.matchIsFinished===true;
- const live=/(live|in.play|1h|2h|extra.time|penalty.shootout|1st[ _-]?half|2nd[ _-]?half|first[ _-]?half|second[ _-]?half)/.test(rawStatus)||m.is_live===true||m.live===true||halfTime;
+ const live=/(live|in[._ -]?play|started|\b1h\b|\b2h\b|extra[._ -]?time|penalty[._ -]?shootout|1st[ _-]?half|2nd[ _-]?half|first[ _-]?half|second[ _-]?half)/.test(rawStatus)||m.is_live===true||m.live===true||halfTime;
  const sc=m.score||m.scores||{},rawKickoff=first(m.kickoff_utc,m.kickoff,m.start_time,m.date,m.matchDateTime,m.fixture?.date,m.start?.date,typeof m.time==='string'?m.time:null,m.timestamp),kickoff=typeof rawKickoff==='number'?new Date(rawKickoff<1000000000000?rawKickoff*1000:rawKickoff).toISOString():rawKickoff;
  const hs=first(sc.live?.home,sc.current?.home,sc.fulltime?.home,sc.full_time?.home,sc.final?.home,sc.home?.total,sc.home?.goals,sc.home,m.result?.home,m.home_score,m.homeScore,m.goals?.home,m.matchResults?.find?.(r=>r.resultTypeID===2)?.pointsTeam1);
  const as=first(sc.live?.away,sc.current?.away,sc.fulltime?.away,sc.full_time?.away,sc.final?.away,sc.away?.total,sc.away?.goals,sc.away,m.result?.away,m.away_score,m.awayScore,m.goals?.away,m.matchResults?.find?.(r=>r.resultTypeID===2)?.pointsTeam2);
- return {...m,_source:source,_home:String(home),_away:String(away),_homeLogo:first(homeObj.logo,homeObj.crest,homeObj.image,m.home_logo,m.homeTeamLogo,m.team1?.logo,m.teams?.home?.logo),_awayLogo:first(awayObj.logo,awayObj.crest,awayObj.image,m.away_logo,m.awayTeamLogo,m.team2?.logo,m.teams?.away?.logo),_league:first(m.competition?.name,m.competition_name,m.league?.name,typeof m.league==='string'?m.league:null,m.leagueName,m.tournament?.name,'Football'),_leagueLogo:first(m.competition?.logo,m.league?.logo,m.competition_logo),_leagueSlug:first(m.competition?.slug,m.league?.slug,m.competition_slug,m.leagueSlug),_date:kickoff,_rawStatus:rawStatus,_live:live,_halfTime:halfTime,_finished:finished,_hs:hs,_as:as,_slug:first(m.slug,m.match_slug,m.id_slug,m.fixture?.slug),_minute:first(m.minute,m.elapsed,m.time?.elapsed,so.elapsed,m.elapsed_time,m.clock),_id:first(m.id,m.match_id,m.matchID,m.fixture?.id),_events:arr(m.timeline||m.events||m.goals)};
+ return {...m,_source:source,_home:String(home),_away:String(away),_homeLogo:first(homeObj.logo,homeObj.crest,homeObj.image,m.home_logo,m.homeTeamLogo,m.team1?.logo,m.teams?.home?.logo),_awayLogo:first(awayObj.logo,awayObj.crest,awayObj.image,m.away_logo,m.awayTeamLogo,m.team2?.logo,m.teams?.away?.logo),_league:first(typeof m.competition==='string'?m.competition:null,m.competition?.name,m.competition_name,m.league?.name,typeof m.league==='string'?m.league:null,m.leagueName,m.tournament?.name,'Football'),_leagueLogo:first(m.competition?.logo,m.league?.logo,m.competition_logo),_leagueSlug:first(m.competition?.slug,m.league?.slug,m.competition_slug,m.leagueSlug),_date:kickoff,_rawStatus:rawStatus,_live:live,_halfTime:halfTime,_finished:finished,_hs:hs,_as:as,_slug:first(m.slug,m.match_slug,m.id_slug,m.fixture?.slug),_minute:first(m.minute,m.elapsed,m.time?.elapsed,so.elapsed,m.elapsed_time,m.clock),_id:first(m.id,m.match_id,m.matchID,m.fixture?.id),_events:arr(m.timeline||m.events||m.goals)};
 }
 async function getJSON(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 async function getCachedJSON(url,ttl=30*60*1000){
@@ -34,28 +34,57 @@ async function getCachedJSON(url,ttl=30*60*1000){
  try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),data}))}catch(e){console.warn('API cache write failed',e)}
  return data;
 }
-function getSportMatches(data){return arr(data.matches||data.data?.matches||data.data||data.results||data.fixtures).map(m=>normalize(m));}
+function getSportMatches(data){
+ const candidates=[data?.matches,data?.fixtures,data?.results,data?.data?.matches,data?.data?.fixtures,data?.data?.results,data?.data,data?.items];
+ const rows=candidates.find(Array.isArray)||[];
+ return rows.map(m=>normalize(m,'SportScore'));
+}
+async function loadLive(){try{
+ const data=await getJSON(SPORT+'/matches/?sport=football&limit=50');
+ return getSportMatches(data).filter(m=>m._live);
+}catch(e){console.warn('Live feed unavailable',e);return null}}
+
 async function loadLive(){try{const data=await getJSON(SPORT+'/matches/?sport=football&limit=50');return getSportMatches(data).filter(m=>m._live)}catch(e){console.warn('Live feed unavailable',e);return null}}
 async function loadSportDate(date){
- try{const data=await getJSON(SPORT+'/matches/?sport=football&limit=50');return getSportMatches(data).filter(m=>m._date&&dateKey(m._date)===date)}
- catch(e){console.warn('SportScore date fixtures unavailable',e);return null}
+ // The daily fixtures endpoint is the correct source for exact historical and future matchdays.
+ // WAT runs from 23:00 UTC on the previous date through 22:59 UTC on the selected date.
+ const [year,month,day]=date.split('-').map(Number);
+ const localNoon=new Date(Date.UTC(year,month-1,day,12));
+ const utcDays=[new Date(localNoon.getTime()-86400000),localNoon];
+ const dayKeys=utcDays.map(d=>d.toISOString().slice(0,10));
+ const ttl=dateKey(new Date())===date?60000:(new Date(date+'T12:00:00Z')<new Date(Date.now()-7*86400000)?24*60*60*1000:5*60*1000);
+ const responses=await Promise.allSettled(dayKeys.map(dayKey=>getCachedJSON('https://sportscore.com/api/v1/fixtures/?sport=football&date='+dayKey+'&limit=100',ttl)));
+ const successful=responses.filter(r=>r.status==='fulfilled');
+ if(!successful.length)throw new Error('SportScore daily fixtures endpoint failed for both UTC dates');
+ const rows=successful.flatMap(r=>getSportMatches(r.value));
+ const unique=new Map();
+ for(const match of rows){
+  if(!match._date||dateKey(match._date)!==date)continue;
+  const key=[match._home,match._away,match._league,dateKey(match._date)].map(v=>String(v||'').trim().toLowerCase()).join('|');
+  if(!unique.has(key)||match._source==='SportScore')unique.set(key,match);
+ }
+ return [...unique.values()];
 }
-async function loadOpenDate(date){const year=new Date(date+'T12:00:00').getFullYear();const season=new Date(date+'T12:00:00').getMonth()<6?year-1:year;
+async function loadOpenDate(date){
+ const year=new Date(date+'T12:00:00Z').getUTCFullYear();
+ const season=new Date(date+'T12:00:00Z').getUTCMonth()<6?year-1:year;
  const catalog=await getCachedJSON(OPEN+'/getavailableleagues/'+season,6*60*60*1000);
- const leagues=arr(catalog).filter(l=>String(l.sport?.sportName||'').toLowerCase().includes('fußball')||String(l.sport?.sportName||'').toLowerCase().includes('football'));
+ const leagues=arr(catalog).filter(l=>/football|fußball|soccer/i.test(String(l.sport?.sportName||'')));
  const selected=leagues.filter(l=>/premier|bundesliga|la liga|serie a|ligue 1|champions league|europa league|eredivisie|primeira|mls|afcon|world cup|fa cup|copa|ligue|super league/i.test(l.leagueName||''));
- const unique=[...new Map(selected.map(l=>[l.leagueShortcut,l])).values()].slice(0,24);
- const groups=[];
- // Keep archive traffic modest and reuse season data when the user moves between dates.
+ const unique=[...new Map(selected.filter(l=>l.leagueShortcut).map(l=>[l.leagueShortcut,l])).values()].slice(0,24);
+ if(!unique.length)return [];
+ const groups=[];let failures=0;
  for(let i=0;i<unique.length;i+=6){
   const batch=await Promise.all(unique.slice(i,i+6).map(async l=>{
-   try{return await getCachedJSON(OPEN+'/getmatchdata/'+encodeURIComponent(l.leagueShortcut)+'/'+season,30*60*1000)}
-   catch(e){console.warn('OpenLigaDB league unavailable',l.leagueShortcut,e);return []}
+   try{return await getCachedJSON(OPEN+'/getmatchdata/'+encodeURIComponent(l.leagueShortcut)+'/'+season, date<dateKey(new Date(Date.now()-7*86400000))?7*24*60*60*1000:30*60*1000)}
+   catch(e){failures++;console.warn('OpenLigaDB league unavailable',l.leagueShortcut,e);return []}
   }));
   groups.push(...batch);
  }
+ if(failures===unique.length)throw new Error('OpenLigaDB archive requests all failed');
  return groups.flat().filter(m=>m.matchDateTime&&dateKey(m.matchDateTime)===date).map(m=>normalize(m,'OpenLigaDB'));
 }
+
 function minuteLabel(value){
  if(value===undefined||value===null||value==='')return '';
  if(typeof value==='object')return String(first(value.display,value.minute,value.elapsed,value.time,''));
@@ -72,8 +101,8 @@ function status(m){
  if(/extra.?time/.test(s))return 'ET';
  if(m._finished)return 'FT';
  if(m._live){
-  if(/2nd half|second half|\b2h\b/.test(s))return '2H';
-  if(/1st half|first half|\b1h\b/.test(s))return '1H';
+  if(/2nd[ _-]?half|second[ _-]?half|\b2h\b/.test(s))return '2H';
+  if(/1st[ _-]?half|first[ _-]?half|\b1h\b/.test(s))return '1H';
   return 'LIVE';
  }
  if(m._date&&new Date(m._date)>Date.now())return time(m._date);
@@ -125,64 +154,53 @@ async function load(){
  const requestId=++state.requestId;
  state.refreshing=true;
  const date=dateKey(state.date);
- const today=date===dateKey(new Date());
  if(state.loadedDate!==date){state.matches=[];state.hasLoaded=false;state.loadedDate=date;}
  dateUI();
  try{
-  // Paint the last verified response immediately while the network refresh runs.
   if(!state.hasLoaded){
    try{
     const cached=JSON.parse(localStorage.getItem(MATCH_CACHE_KEY)||'null');
     if(cached&&cached.date===date&&Array.isArray(cached.matches)&&Date.now()-cached.savedAt<6*60*60*1000){
-     state.matches=cached.matches;
-     state.hasLoaded=true;
-     render();
-     $('#updatedAt').textContent='Cached · '+fmt(new Date(cached.savedAt),{hour:'2-digit',minute:'2-digit',hour12:false})+' WAT · checking for updates…';
+     state.matches=cached.matches;state.hasLoaded=true;render();
+     $('#updatedAt').textContent='Cached · '+fmt(new Date(cached.savedAt),{hour:'2-digit',minute:'2-digit',hour12:false})+' WAT · checking updates…';
     }
    }catch(e){console.warn('Local match cache could not be read',e)}
   }
-  if(!state.hasLoaded||!state.matches.length){
-   $('#matchGrid').innerHTML='<div class="loading-card"><span class="loader"></span><p>Loading real football records…</p></div>';
-  }
-  // One SportScore request supplies both live and recent matches; avoid the old duplicate fetch.
-  const [sportDay,archive]=await Promise.all([
-   loadSportDate(date),
-   loadOpenDate(date).catch(e=>{console.warn('Historical/scheduled archive unavailable',e);return []})
-  ]);
+  if(!state.hasLoaded||!state.matches.length)$('#matchGrid').innerHTML='<div class="loading-card"><span class="loader"></span><p>Loading verified football fixtures…</p></div>';
+  const [sportResult,archiveResult]=await Promise.allSettled([loadSportDate(date),loadOpenDate(date)]);
   if(requestId!==state.requestId)return;
-  const day=[...(sportDay||[]),...archive];
+  const sportOk=sportResult.status==='fulfilled',archiveOk=archiveResult.status==='fulfilled';
+  const sportMatches=sportOk?sportResult.value:[],archiveMatches=archiveOk?archiveResult.value:[];
+  if(!sportOk&&!archiveOk)throw new Error('Both football data sources are unavailable');
   const merged=new Map();
-  for(const m of day){
-   const k=[m._home,m._away,m._league,dateKey(m._date||date)].map(v=>String(v||'').trim().toLowerCase()).join('|');
-   const previous=merged.get(k);
-   // Prefer SportScore's live/detail record when both providers report the same fixture.
-   merged.set(k,previous?(m._source==='SportScore'?{...previous,...m}:{...m,...previous}):m);
+  for(const m of [...sportMatches,...archiveMatches]){
+   const key=[m._home,m._away,m._league,dateKey(m._date||date)].map(v=>String(v||'').trim().toLowerCase()).join('|');
+   const previous=merged.get(key);
+   merged.set(key,previous?(m._source==='SportScore'?{...previous,...m}:{...m,...previous}):m);
   }
   state.matches=[...merged.values()].sort((a,b)=>new Date(a._date||0)-new Date(b._date||0));
-  state.hasLoaded=true;
-  state.lastRefresh=Date.now();
-  render();
+  state.hasLoaded=true;state.lastRefresh=Date.now();render();
   try{localStorage.setItem(MATCH_CACHE_KEY,JSON.stringify({date,matches:state.matches,savedAt:state.lastRefresh}))}catch(e){console.warn('Match cache could not be saved',e)}
-  $('#updatedAt').textContent='Updated '+fmt(new Date(state.lastRefresh),{hour:'2-digit',minute:'2-digit',hour12:false})+' WAT';
+  $('#updatedAt').textContent=(sportOk&&archiveOk?'Updated ':'Partially updated ')+fmt(new Date(state.lastRefresh),{hour:'2-digit',minute:'2-digit',hour12:false})+' WAT';
+  if(!sportOk||!archiveOk)$('#sourceNote').textContent='Some data sources are temporarily unavailable. Showing verified records from the source that responded.';
   if(!state.matches.length){
-   $('#matchGrid').innerHTML='<div class="empty-card"><span class="empty-icon">⚽</span><h3>No verified matches returned</h3><p>The data provider returned no fixtures for this date. No scores or match states have been invented.</p><button class="retry-button" id="retryBtn">Retry</button></div>';
+   $('#matchGrid').innerHTML='<div class="empty-card"><span class="empty-icon">⚽</span><h3>No recorded matches for this date</h3><p>The available data feeds returned no fixtures for this WAT date. Try another day or retry later.</p><button class="retry-button" id="retryBtn">Retry</button></div>';
    $('#retryBtn')?.addEventListener('click',load);
   }
  }catch(e){
   if(requestId!==state.requestId)return;
   console.error('Match refresh failed',e);
   if(!state.hasLoaded){
-   state.matches=[];
-   render();
-   $('#matchGrid').innerHTML='<div class="empty-card"><h3>Football feed temporarily unavailable</h3><p>No scores have been made up. Please retry shortly.</p><button class="retry-button" id="retryBtn">Retry</button></div>';
+   state.matches=[];render();
+   $('#matchGrid').innerHTML='<div class="empty-card"><h3>Football data temporarily unavailable</h3><p>Neither data provider responded successfully. No scores or match details have been invented.</p><button class="retry-button" id="retryBtn">Retry</button></div>';
    $('#retryBtn')?.addEventListener('click',load);
-  }else{
-   $('#updatedAt').textContent='Showing last verified data · refresh failed';
-  }
+   $('#updatedAt').textContent='Connection unavailable';
+  }else $('#updatedAt').textContent='Showing last verified data · refresh failed';
  }finally{
   if(requestId===state.requestId)state.refreshing=false;
  }
 }
+
 async function openMatch(id){const m=state.matches.find(x=>String(x._id||x._slug||'')===String(id));if(!m)return;$('#matchModal').hidden=false;document.body.classList.add('modal-open');const body=$('#matchDetail');body.innerHTML='<div class="loading-card"><span class="loader"></span><p>Loading match details…</p></div>';
  try{let detail=m;if(m._slug){const data=await getJSON(SPORT+'/match/?sport=football&slug='+encodeURIComponent(m._slug));detail=data.match||data.data||data;}const d=normalize(detail,m._source);const lineups=detail.lineups||detail.lineup||{};const events=arr(detail.timeline||detail.events||detail.goals||detail.plays);const stats=detail.statistics||detail.stats||[];const highlight=first(detail.highlights,detail.highlight,detail.video?.url,detail.videos?.[0]?.url,detail.youtube_url);const lineupHTML=(side,label)=>{const team=lineups[side]||lineups[side==='home'?'team1':'team2'];const players=arr(team?.players||team);return '<div class="detail-section"><h3>'+label+' lineup</h3>'+(players.length?'<ul class="event-list">'+players.map(p=>'<li><b>'+esc(first(p.number,p.shirt_number,'—'))+'</b><span>'+esc(first(p.name,p.player?.name,'Player'))+'</span><small>'+esc(first(p.position,''))+'</small></li>').join('')+'</ul>':'<p class="detail-muted">No verified lineup was supplied for this match.</p>')+'</div>'};
  const eventIcon=e=>{const t=String(first(e.type,e.event_type,e.detail,'')).toLowerCase();if(t.includes('goal'))return '⚽';if(t.includes('yellow'))return '🟨';if(t.includes('red'))return '🟥';if(t.includes('sub'))return '🔁';if(t.includes('pen'))return '🎯';return '•'};
