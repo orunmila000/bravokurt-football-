@@ -2,7 +2,7 @@ import './style.css';
 
 const SPORT='https://sportscore.com/api/widget';
 const OPEN='https://api.openligadb.de';
-const state={date:new Date(),filter:'all',matches:[],selected:null,refreshing:false,lastRefresh:0,hasLoaded:false};
+const state={date:new Date(),filter:'all',matches:[],selected:null,refreshing:false,lastRefresh:0,hasLoaded:false,loadedDate:null};
 const MATCH_CACHE_KEY='bravokurt-football:matches:v2';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -47,6 +47,7 @@ async function load(){
  state.refreshing=true;
  const date=dateKey(state.date);
  const today=date===dateKey(new Date());
+ if(state.loadedDate!==date){state.matches=[];state.hasLoaded=false;state.loadedDate=date;}
  try{
   // Paint the last verified response immediately while the network refresh runs.
   if(!state.hasLoaded){
