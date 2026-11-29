@@ -181,13 +181,23 @@ document.querySelectorAll('[data-scorer]').forEach(b=>b.addEventListener('click'
 function closeModal(){$('#matchModal').hidden=true;document.body.classList.remove('modal-open')}
 $('#closeMatch').addEventListener('click',closeModal);$('#matchModal').addEventListener('click',e=>{if(e.target===$('#matchModal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function shiftDate(n){state.date=new Date(state.date);state.date.setDate(state.date.getDate()+n);load()}
-$('#prevDate').addEventListener('click',()=>shiftDate(-1));$('#nextDate').addEventListener('click',()=>shiftDate(1));$('#todayBtn').addEventListener('click',()=>{state.date=new Date();load()});$('#dateInput').addEventListener('change',e=>{if(e.target.value){state.date=new Date(e.target.value+'T12:00:00');load()}});
+$('#prevDate').addEventListener('click',()=>shiftDate(-1));
+$('#nextDate').addEventListener('click',()=>shiftDate(1));
+$('#todayBtn').addEventListener('click',()=>{state.date=new Date();load()});
+$('#dateInput').addEventListener('change',e=>{if(e.target.value){state.date=new Date(e.target.value+'T12:00:00');load()}});
+document.querySelectorAll('[data-date-offset]').forEach(b=>b.addEventListener('click',()=>{
+ const offset=Number(b.dataset.dateOffset);state.date=new Date();state.date.setDate(state.date.getDate()+offset);load();
+}));
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{state.filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
 document.querySelectorAll('[data-filter-link]').forEach(a=>a.addEventListener('click',()=>{state.filter=a.dataset.filterLink;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter===state.filter));render()}));
 $('#menuBtn').addEventListener('click',()=>document.querySelector('.desktop-nav').classList.toggle('nav-open'));
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#installBtn').hidden=false});$('#installBtn').addEventListener('click',async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('#installBtn').hidden=true}});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+function updateWATClock(){
+ const clock=$('#watClock');if(clock)clock.textContent='WAT '+new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
+}
+updateWATClock();setInterval(updateWATClock,1000);
 $('#year').textContent=new Date().getFullYear();loadStandings();loadScorers();load();
 // SportScore edge-caches responses for 60 seconds: polling faster only repeats stale data.
-setInterval(()=>{if(document.visibilityState==='visible'&&dateKey(state.date)===dateKey(new Date())&&Date.now()-state.lastRefresh>=60000)load()},5000);
+setInterval(()=>{if(document.visibilityState==='visible'&&dateKey(state.date)===dateKey(new Date())&&Date.now()-state.lastRefresh>=60000)load()},10000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&dateKey(state.date)===dateKey(new Date())&&Date.now()-state.lastRefresh>=60000)load()});
