@@ -62,7 +62,21 @@ function visibleMatches(){
   return rank(a)-rank(b)||new Date(a._date||0)-new Date(b._date||0);
  });
 }
-function render(){dateUI();const rows=visibleMatches(),liveCount=state.matches.filter(m=>m._live).length;$('#liveCount').textContent=liveCount+' LIVE';$('#matchGrid').innerHTML=rows.length?rows.map(m=>{const st=status(m);return '<button class="match-card match-open" data-id="'+esc(m._id||m._slug||'')+'" type="button"><div class="match-top"><span class="league-name">'+(m._leagueLogo?'<img class="league-crest" src="'+esc(m._leagueLogo)+'" alt="">':'🏆 ')+esc(m._league)+'</span><span class="match-status '+statusClass(m)+'">'+(m._live?'<span class="live-pulse"></span>':'')+esc(st)+(m._live&&m._minute?' · '+esc(m._minute)+'′':'')+'</span></div><div class="teams"><div class="team">'+crest(m._homeLogo,m._home)+'<span>'+esc(m._home)+'</span></div><strong class="score">'+score(m)+'</strong><div class="team away">'+crest(m._awayLogo,m._away)+'<span>'+esc(m._away)+'</span></div></div><div class="match-bottom"><span>'+(m._date?time(m._date):'Kick-off TBC')+'</span><span>Match centre ↗</span></div></button>'}).join(''):'<div class="empty-card"><span class="empty-icon">⚽</span><h3>No matches in this view</h3><p>'+(state.filter==='live'?'There are no verified live matches in the current feed.':'No records were returned for this date. Try another date.')+'</p></div>';$('#matchGrid').querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>openMatch(b.dataset.id)));$('#sourceNote').innerHTML='Live scores and match details: <a href="https://sportscore.com/" rel="dofollow">Powered by SportScore</a>. Historical league records are supplemented by OpenLigaDB. All displayed times use West Africa Time (WAT). Coverage varies by competition.'}
+function render(){
+ dateUI();
+ const rows=visibleMatches(),liveCount=state.matches.filter(m=>m._live).length,finishedCount=state.matches.filter(m=>m._finished).length,upcomingCount=state.matches.filter(m=>!m._live&&!m._finished&&m._date&&new Date(m._date)>Date.now()).length;
+ $('#liveCount').textContent=liveCount+' LIVE';
+ const summary=$('#matchSummary');if(summary)summary.textContent=rows.length+' matches · '+liveCount+' live · '+finishedCount+' finished · '+upcomingCount+' upcoming';
+ const groups=new Map();
+ rows.forEach(m=>{const k=m._league||'Football';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(m)});
+ const card=m=>{
+  const st=status(m),minute=minuteLabel(m._minute),phase=m._live&&minute?' · '+minute:'',kickoff=m._date?time(m._date):'Kick-off TBC',detailId=m._id||m._slug||'';
+  return '<button class="match-card match-open" data-id="'+esc(detailId)+'" type="button"><div class="match-top"><span class="league-name">'+(m._leagueLogo?'<img class="league-crest" src="'+esc(m._leagueLogo)+'" alt="">':'🏆 ')+esc(m._league)+'</span><span class="match-status '+statusClass(m)+'">'+(m._live?'<span class="live-pulse"></span>':'')+esc(st)+phase+'</span></div><div class="teams"><div class="team">'+crest(m._homeLogo,m._home)+'<span>'+esc(m._home)+'</span></div><strong class="score">'+score(m)+'</strong><div class="team away">'+crest(m._awayLogo,m._away)+'<span>'+esc(m._away)+'</span></div></div><div class="match-bottom"><span>'+esc(kickoff)+'</span><span>'+(detailId?'Match centre ↗':'Details unavailable')+'</span></div></button>';
+ };
+ $('#matchGrid').innerHTML=rows.length?[...groups.entries()].map(([league,matches])=>'<section class="league-match-group"><header class="league-group-heading"><b>'+esc(league)+'</b><span>'+matches.length+' MATCH'+(matches.length===1?'':'ES')+'</span></header><div class="league-match-cards">'+matches.map(card).join('')+'</div></section>').join(''):'<div class="empty-card"><span class="empty-icon">⚽</span><h3>No matches in this view</h3><p>'+(state.filter==='live'?'There are no verified live matches in the current feed.':'No verified records were returned for this date. Try another date.')+'</p></div>';
+ $('#matchGrid').querySelectorAll('[data-id]').forEach(b=>{if(b.dataset.id)b.addEventListener('click',()=>openMatch(b.dataset.id));else b.disabled=true});
+ $('#sourceNote').innerHTML='Live and recent scores: <a href="https://sportscore.com/" rel="dofollow">Powered by SportScore</a>. Historical and scheduled competition records are supplemented by OpenLigaDB. Match times are displayed in West Africa Time (WAT). Competition coverage varies.';
+}
 async function load(){
  if(state.refreshing)return;
  state.refreshing=true;
