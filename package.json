@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "node scripts/generate-brand-assets.mjs && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "dev": "vite --host 0.0.0.0",
     "test": "node --test",
@@ -15,5 +15,8 @@
   "devDependencies": {
     "vite": "^6.4.1",
     "@playwright/test": "^1.56.1"
+  },
+  "dependencies": {
+    "sharp": "^0.34.3"
   }
 }
