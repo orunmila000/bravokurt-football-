@@ -44,7 +44,6 @@ async function loadLive(){try{
  return getSportMatches(data).filter(m=>m._live);
 }catch(e){console.warn('Live feed unavailable',e);return null}}
 
-async function loadLive(){try{const data=await getJSON(SPORT+'/matches/?sport=football&limit=50');return getSportMatches(data).filter(m=>m._live)}catch(e){console.warn('Live feed unavailable',e);return null}}
 async function loadSportDate(date){
  // The daily fixtures endpoint is the correct source for exact historical and future matchdays.
  // WAT runs from 23:00 UTC on the previous date through 22:59 UTC on the selected date.
