@@ -2,7 +2,7 @@ import './style.css';
 
 const SPORT='https://sportscore.com/api/widget';
 const OPEN='https://api.openligadb.de';
-const state={date:new Date(),filter:'all',matches:[],selected:null,refreshing:false,lastRefresh:0,hasLoaded:false,loadedDate:null};
+const state={date:new Date(),filter:'all',matches:[],selected:null,refreshing:false,lastRefresh:0,hasLoaded:false,loadedDate:null,requestId:0};
 const MATCH_CACHE_KEY='bravokurt-football:matches:v2';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -122,11 +122,12 @@ function render(){
  $('#sourceNote').innerHTML='Live and recent scores: <a href="https://sportscore.com/" rel="dofollow">Powered by SportScore</a>. Historical and scheduled competition records are supplemented by OpenLigaDB. Match times are displayed in West Africa Time (WAT). Competition coverage varies.';
 }
 async function load(){
- if(state.refreshing)return;
+ const requestId=++state.requestId;
  state.refreshing=true;
  const date=dateKey(state.date);
  const today=date===dateKey(new Date());
  if(state.loadedDate!==date){state.matches=[];state.hasLoaded=false;state.loadedDate=date;}
+ dateUI();
  try{
   // Paint the last verified response immediately while the network refresh runs.
   if(!state.hasLoaded){
@@ -148,6 +149,7 @@ async function load(){
    loadSportDate(date),
    loadOpenDate(date).catch(e=>{console.warn('Historical/scheduled archive unavailable',e);return []})
   ]);
+  if(requestId!==state.requestId)return;
   const day=[...(sportDay||[]),...archive];
   const merged=new Map();
   for(const m of day){
@@ -167,6 +169,7 @@ async function load(){
    $('#retryBtn')?.addEventListener('click',load);
   }
  }catch(e){
+  if(requestId!==state.requestId)return;
   console.error('Match refresh failed',e);
   if(!state.hasLoaded){
    state.matches=[];
@@ -177,7 +180,7 @@ async function load(){
    $('#updatedAt').textContent='Showing last verified data · refresh failed';
   }
  }finally{
-  state.refreshing=false;
+  if(requestId===state.requestId)state.refreshing=false;
  }
 }
 async function openMatch(id){const m=state.matches.find(x=>String(x._id||x._slug||'')===String(id));if(!m)return;$('#matchModal').hidden=false;document.body.classList.add('modal-open');const body=$('#matchDetail');body.innerHTML='<div class="loading-card"><span class="loader"></span><p>Loading match details…</p></div>';
