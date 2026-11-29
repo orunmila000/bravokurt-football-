@@ -1,5 +1,5 @@
-const CACHE = 'bravokurt-shell-v2';
-const CORE = ['/', '/manifest.webmanifest', '/favicon.svg'];
+const CACHE = 'bravokurt-shell-v3';
+const CORE = ['/', '/manifest.webmanifest', '/favicon.svg', '/icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
