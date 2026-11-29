@@ -29,3 +29,25 @@
 .detail-source{font-size:10px;color:var(--muted);padding-top:18px}.detail-source a{color:var(--lime);text-decoration:underline}
 body.modal-open{overflow:hidden}
 @media(max-width:640px){.date-navigation{width:100%;gap:6px;padding:8px}.date-step,.today-button{padding:9px}.date-picker-label{display:none}#dateInput{flex:1;min-width:0}.match-dialog{padding:16px}.detail-scoreboard{gap:7px}.detail-scoreboard>strong{font-size:21px}.detail-scoreboard>div{font-size:10px}.detail-crest{width:42px;height:42px}}
+
+
+/* BravoKurt scores-first layout */
+.hero-compact{min-height:300px;padding-top:48px;padding-bottom:38px;grid-template-columns:1.2fr .8fr}
+.hero-compact h1{font-size:clamp(48px,6vw,76px);letter-spacing:-4px;margin-bottom:16px}
+.hero-compact .hero-art{height:220px}
+.hero-compact .ball{height:135px;width:135px;font-size:38px}
+.hero-compact .orbit-one{width:280px;height:180px}.hero-compact .orbit-two{width:210px;height:250px}
+.updated-at{font-size:9px;color:#8c9b90;white-space:nowrap}
+.live-indicator{display:flex;align-items:center;white-space:nowrap}
+.live-indicator i{flex:none}
+.match-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.match-card{min-width:0;border-radius:3px}
+.match-status{white-space:nowrap}
+.live-pulse{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff7068;margin-right:6px;box-shadow:0 0 10px #ff706888;animation:pulse 1.3s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.team{min-width:0}.team>span:last-child{overflow-wrap:anywhere;line-height:1.35}
+.score{font-variant-numeric:tabular-nums}
+.source-note a,.detail-source a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.competition-intro{color:var(--muted);font-size:12px;line-height:1.8}
+.nav-link{text-decoration:none}
+@media(max-width:760px){.hero-compact{grid-template-columns:1fr;min-height:auto;padding-top:30px;padding-bottom:20px}.hero-compact .hero-art{height:160px;grid-row:1}.hero-compact .hero-copy{grid-row:2}.hero-compact h1{font-size:54px}.hero-compact .ball{height:100px;width:100px;font-size:30px}.hero-compact .orbit-one{width:210px;height:130px}.hero-compact .orbit-two{width:150px;height:180px}.match-grid{grid-template-columns:1fr}.updated-at{display:none}}
