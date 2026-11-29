@@ -1,3 +1,4 @@
+import './style.css';
 const API = 'https://api.openligadb.de';
 const state = { filter: 'all', view: 'scores', matches: [], loaded: false };
 const $ = (s) => document.querySelector(s);
