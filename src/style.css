@@ -77,3 +77,9 @@ body.modal-open{overflow:hidden}
 .scorer-goals{margin-left:auto;color:var(--lime);font:700 19px var(--serif)}
 .highlight-link{display:inline-flex;align-items:center;gap:9px;padding:12px 16px;background:var(--lime);color:#102015;font-size:11px;font-weight:800}
 @media(max-width:640px){.scorer-list{grid-template-columns:1fr}.competition-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.competition-tabs .filter{flex:none}.detail-scoreboard .team-crest{width:42px;height:42px}}
+
+
+.status-legend{display:flex;align-items:center;gap:17px;flex-wrap:wrap;padding:12px 0 16px;color:#87968c;font-size:9px;letter-spacing:.45px}
+.status-legend span{white-space:nowrap}.legend-live{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff7068;margin-right:5px;box-shadow:0 0 8px #ff706888}
+.match-status.live{font-weight:800}.match-status.finished{font-weight:700;color:#aab7af}.match-status.upcoming{color:var(--lime)}
+@media(max-width:640px){.status-legend{gap:9px 13px;font-size:8px}}
