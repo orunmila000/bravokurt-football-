@@ -1,14 +1,17 @@
 {
   "id": "/",
-  "name": "BravoKurt Football — Live Scores",
+  "name": "BravoKurt Football",
   "short_name": "BravoKurt",
-  "description": "Follow live football scores, fixtures, full-time results and match details from competitions around the world.",
+  "description": "Live football scores, fixtures, results and match details — all in one place. Follow the game with BravoKurt.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#07111f",
   "theme_color": "#07111f",
-  "categories": ["sports", "news"],
+  "categories": [
+    "sports",
+    "news"
+  ],
   "icons": [
     {
       "src": "/icon.svg",
