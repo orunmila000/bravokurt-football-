@@ -27,7 +27,7 @@ async function getJSON(url){const r=await fetch(url,{headers:{Accept:'applicatio
 function getSportMatches(data){return arr(data.matches||data.data?.matches||data.data||data.results||data.fixtures).map(m=>normalize(m));}
 async function loadLive(){try{const data=await getJSON(SPORT+'/matches/?sport=football&limit=50');return getSportMatches(data).filter(m=>m._live)}catch(e){console.warn('Live feed unavailable',e);return null}}
 async function loadSportDate(date){
- try{const data=await getJSON(SPORT+'/matches/?sport=football&limit=100');return getSportMatches(data).filter(m=>m._date&&dateKey(m._date)===date)}
+ try{const data=await getJSON(SPORT+'/matches/?sport=football&limit=50');return getSportMatches(data).filter(m=>m._date&&dateKey(m._date)===date)}
  catch(e){console.warn('SportScore date fixtures unavailable',e);return null}
 }
 async function loadOpenDate(date){const year=new Date(date+'T12:00:00').getFullYear();const season=new Date(date+'T12:00:00').getMonth()<6?year-1:year;
@@ -59,7 +59,7 @@ function status(m){
   return 'LIVE';
  }
  if(m._date&&new Date(m._date)>Date.now())return time(m._date);
- if(m._date&&new Date(m._date)<=Date.now())return 'FT?';
+ if(m._date&&new Date(m._date)<=Date.now())return '—';
  return 'TBC';
 }
 function score(m){if(m._hs!==undefined&&m._as!==undefined)return esc(m._hs)+' – '+esc(m._as);return '— : —'}
@@ -133,8 +133,10 @@ async function load(){
   const day=[...(sportDay||[]),...archive];
   const merged=new Map();
   for(const m of day){
-   const k=String(m._id||m._slug||m._home+'-'+m._away+'-'+m._date);
-   merged.set(k,{...(merged.get(k)||{}),...m});
+   const k=[m._home,m._away,m._league,dateKey(m._date||date)].map(v=>String(v||'').trim().toLowerCase()).join('|');
+   const previous=merged.get(k);
+   // Prefer SportScore's live/detail record when both providers report the same fixture.
+   merged.set(k,previous?(m._source==='SportScore'?{...previous,...m}:{...m,...previous}):m);
   }
   state.matches=[...merged.values()].sort((a,b)=>new Date(a._date||0)-new Date(b._date||0));
   state.hasLoaded=true;
