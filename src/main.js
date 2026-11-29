@@ -52,7 +52,16 @@ function dateUI(){
  $('#dateContext').textContent=relativeDateLabel(state.date);
  document.querySelectorAll('[data-date-offset]').forEach(b=>b.classList.toggle('active',Number(b.dataset.dateOffset)===Math.round((new Date(dateKey(state.date)+'T12:00:00Z')-new Date(dateKey(new Date())+'T12:00:00Z'))/86400000)));
 }
-function visibleMatches(){let list=state.matches;if(state.filter==='live')list=list.filter(m=>m._live);if(state.filter==='finished')list=list.filter(m=>m._finished);if(state.filter==='upcoming')list=list.filter(m=>!m._live&&!m._finished&&m._date&&new Date(m._date)>Date.now());return list.sort((a,b)=>new Date(a._date)-new Date(b._date))}
+function visibleMatches(){
+ let list=[...state.matches];
+ if(state.filter==='live')list=list.filter(m=>m._live);
+ if(state.filter==='finished')list=list.filter(m=>m._finished);
+ if(state.filter==='upcoming')list=list.filter(m=>!m._live&&!m._finished&&m._date&&new Date(m._date)>Date.now());
+ return list.sort((a,b)=>{
+  const rank=m=>m._live?0:!m._finished&&m._date&&new Date(m._date)>Date.now()?1:m._finished?2:3;
+  return rank(a)-rank(b)||new Date(a._date||0)-new Date(b._date||0);
+ });
+}
 function render(){dateUI();const rows=visibleMatches(),liveCount=state.matches.filter(m=>m._live).length;$('#liveCount').textContent=liveCount+' LIVE';$('#matchGrid').innerHTML=rows.length?rows.map(m=>{const st=status(m);return '<button class="match-card match-open" data-id="'+esc(m._id||m._slug||'')+'" type="button"><div class="match-top"><span class="league-name">'+(m._leagueLogo?'<img class="league-crest" src="'+esc(m._leagueLogo)+'" alt="">':'🏆 ')+esc(m._league)+'</span><span class="match-status '+statusClass(m)+'">'+(m._live?'<span class="live-pulse"></span>':'')+esc(st)+(m._live&&m._minute?' · '+esc(m._minute)+'′':'')+'</span></div><div class="teams"><div class="team">'+crest(m._homeLogo,m._home)+'<span>'+esc(m._home)+'</span></div><strong class="score">'+score(m)+'</strong><div class="team away">'+crest(m._awayLogo,m._away)+'<span>'+esc(m._away)+'</span></div></div><div class="match-bottom"><span>'+(m._date?time(m._date):'Kick-off TBC')+'</span><span>Match centre ↗</span></div></button>'}).join(''):'<div class="empty-card"><span class="empty-icon">⚽</span><h3>No matches in this view</h3><p>'+(state.filter==='live'?'There are no verified live matches in the current feed.':'No records were returned for this date. Try another date.')+'</p></div>';$('#matchGrid').querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>openMatch(b.dataset.id)));$('#sourceNote').innerHTML='Live scores and match details: <a href="https://sportscore.com/" rel="dofollow">Powered by SportScore</a>. Historical league records are supplemented by OpenLigaDB. All displayed times use West Africa Time (WAT). Coverage varies by competition.'}
 async function load(){
  if(state.refreshing)return;
