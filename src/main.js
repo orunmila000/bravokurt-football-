@@ -2,7 +2,8 @@ import './style.css';
 
 const SPORT='https://sportscore.com/api/widget';
 const OPEN='https://api.openligadb.de';
-const state={date:new Date(),filter:'all',matches:[],selected:null,refreshing:false};
+const state={date:new Date(),filter:'all',matches:[],selected:null,refreshing:false,lastRefresh:0,hasLoaded:false};
+const MATCH_CACHE_KEY='bravokurt-football:matches:v2';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateKey=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Lagos',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(d)).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day};
@@ -41,10 +42,59 @@ function statusClass(m){return m._live?'live':m._finished?'finished':m._date&&ne
 function dateUI(){$('#todayLabel').textContent=fmt(state.date);$('#dateInput').value=dateKey(state.date);$('#dateContext').textContent=dateKey(state.date)===dateKey(new Date())?'TODAY':dateKey(state.date)}
 function visibleMatches(){let list=state.matches;if(state.filter==='live')list=list.filter(m=>m._live);if(state.filter==='finished')list=list.filter(m=>m._finished);if(state.filter==='upcoming')list=list.filter(m=>!m._live&&!m._finished&&m._date&&new Date(m._date)>Date.now());return list.sort((a,b)=>new Date(a._date)-new Date(b._date))}
 function render(){dateUI();const rows=visibleMatches(),liveCount=state.matches.filter(m=>m._live).length;$('#liveCount').textContent=liveCount+' LIVE';$('#matchGrid').innerHTML=rows.length?rows.map(m=>{const st=status(m);return '<button class="match-card match-open" data-id="'+esc(m._id||m._slug||'')+'" type="button"><div class="match-top"><span class="league-name">'+(m._leagueLogo?'<img class="league-crest" src="'+esc(m._leagueLogo)+'" alt="">':'🏆 ')+esc(m._league)+'</span><span class="match-status '+statusClass(m)+'">'+(m._live?'<span class="live-pulse"></span>':'')+esc(st)+(m._live&&m._minute?' · '+esc(m._minute)+'′':'')+'</span></div><div class="teams"><div class="team">'+crest(m._homeLogo,m._home)+'<span>'+esc(m._home)+'</span></div><strong class="score">'+score(m)+'</strong><div class="team away">'+crest(m._awayLogo,m._away)+'<span>'+esc(m._away)+'</span></div></div><div class="match-bottom"><span>'+(m._date?time(m._date):'Kick-off TBC')+'</span><span>Match centre ↗</span></div></button>'}).join(''):'<div class="empty-card"><span class="empty-icon">⚽</span><h3>No matches in this view</h3><p>'+(state.filter==='live'?'There are no verified live matches in the current feed.':'No records were returned for this date. Try another date.')+'</p></div>';$('#matchGrid').querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>openMatch(b.dataset.id)));$('#sourceNote').innerHTML='Live scores and match details: <a href="https://sportscore.com/" rel="dofollow">Powered by SportScore</a>. Historical league records are supplemented by OpenLigaDB. All displayed times use West Africa Time (WAT). Coverage varies by competition.'}
-async function load(){if(state.refreshing)return;state.refreshing=true;$('#matchGrid').innerHTML='<div class="loading-card"><span class="loader"></span><p>Loading real football records…</p></div>';
- const date=dateKey(state.date);const today=date===dateKey(new Date());let live=[];
- if(today){const data=await loadLive();if(data)live=data.map(m=>normalize(m,'SportScore'));}
- try{const sportDay=await loadSportDate(date);const archive=today?[]:await loadOpenDate(date).catch(()=>[]);const day=sportDay&&sportDay.length?sportDay:archive;const merged=new Map();for(const m of [...day,...live]){const k=String(m._id||m._slug||m._home+'-'+m._away+'-'+m._date);merged.set(k,{...(merged.get(k)||{}),...m})}state.matches=[...merged.values()].sort((a,b)=>new Date(a._date||0)-new Date(b._date||0));render();$('#updatedAt').textContent='Updated '+fmt(new Date(),{hour:'2-digit',minute:'2-digit',hour12:false})+' WAT';}catch(e){console.error(e);state.matches=live;render();if(!state.matches.length)$('#matchGrid').innerHTML='<div class="empty-card"><h3>Football feed temporarily unavailable</h3><p>No scores have been made up. Please retry shortly.</p><button class="retry-button" id="retryBtn">Retry</button></div>';$('#retryBtn')?.addEventListener('click',load)}state.refreshing=false;
+async function load(){
+ if(state.refreshing)return;
+ state.refreshing=true;
+ const date=dateKey(state.date);
+ const today=date===dateKey(new Date());
+ try{
+  // Paint the last verified response immediately while the network refresh runs.
+  if(!state.hasLoaded){
+   try{
+    const cached=JSON.parse(localStorage.getItem(MATCH_CACHE_KEY)||'null');
+    if(cached&&cached.date===date&&Array.isArray(cached.matches)&&Date.now()-cached.savedAt<6*60*60*1000){
+     state.matches=cached.matches;
+     state.hasLoaded=true;
+     render();
+     $('#updatedAt').textContent='Cached · '+fmt(new Date(cached.savedAt),{hour:'2-digit',minute:'2-digit',hour12:false})+' WAT · checking for updates…';
+    }
+   }catch(e){console.warn('Local match cache could not be read',e)}
+  }
+  if(!state.hasLoaded||!state.matches.length){
+   $('#matchGrid').innerHTML='<div class="loading-card"><span class="loader"></span><p>Loading real football records…</p></div>';
+  }
+  // One SportScore request supplies both live and recent matches; avoid the old duplicate fetch.
+  const sportDay=await loadSportDate(date);
+  const archive=(!sportDay||!sportDay.length)&&!today?await loadOpenDate(date).catch(()=>[]):[];
+  const day=sportDay&&sportDay.length?sportDay:archive;
+  const merged=new Map();
+  for(const m of day){
+   const k=String(m._id||m._slug||m._home+'-'+m._away+'-'+m._date);
+   merged.set(k,{...(merged.get(k)||{}),...m});
+  }
+  state.matches=[...merged.values()].sort((a,b)=>new Date(a._date||0)-new Date(b._date||0));
+  state.hasLoaded=true;
+  state.lastRefresh=Date.now();
+  render();
+  try{localStorage.setItem(MATCH_CACHE_KEY,JSON.stringify({date,matches:state.matches,savedAt:state.lastRefresh}))}catch(e){console.warn('Match cache could not be saved',e)}
+  $('#updatedAt').textContent='Updated '+fmt(new Date(state.lastRefresh),{hour:'2-digit',minute:'2-digit',hour12:false})+' WAT';
+  if(!state.matches.length){
+   $('#matchGrid').innerHTML='<div class="empty-card"><span class="empty-icon">⚽</span><h3>No verified matches returned</h3><p>The data provider returned no fixtures for this date. No scores or match states have been invented.</p><button class="retry-button" id="retryBtn">Retry</button></div>';
+   $('#retryBtn')?.addEventListener('click',load);
+  }
+ }catch(e){
+  console.error('Match refresh failed',e);
+  if(!state.hasLoaded){
+   state.matches=[];
+   render();
+   $('#matchGrid').innerHTML='<div class="empty-card"><h3>Football feed temporarily unavailable</h3><p>No scores have been made up. Please retry shortly.</p><button class="retry-button" id="retryBtn">Retry</button></div>';
+   $('#retryBtn')?.addEventListener('click',load);
+  }else{
+   $('#updatedAt').textContent='Showing last verified data · refresh failed';
+  }
+ }finally{
+  state.refreshing=false;
+ }
 }
 async function openMatch(id){const m=state.matches.find(x=>String(x._id||x._slug||'')===String(id));if(!m)return;$('#matchModal').hidden=false;document.body.classList.add('modal-open');const body=$('#matchDetail');body.innerHTML='<div class="loading-card"><span class="loader"></span><p>Loading match details…</p></div>';
  try{let detail=m;if(m._slug){const data=await getJSON(SPORT+'/match/?sport=football&slug='+encodeURIComponent(m._slug));detail=data.match||data.data||data;}const d=normalize(detail,m._source);const lineups=detail.lineups||detail.lineup||{};const events=arr(detail.timeline||detail.events||detail.goals||detail.plays);const stats=detail.statistics||detail.stats||[];const highlight=first(detail.highlights,detail.highlight,detail.video?.url,detail.videos?.[0]?.url,detail.youtube_url);const lineupHTML=(side,label)=>{const team=lineups[side]||lineups[side==='home'?'team1':'team2'];const players=arr(team?.players||team);return '<div class="detail-section"><h3>'+label+' lineup</h3>'+(players.length?'<ul class="event-list">'+players.map(p=>'<li><b>'+esc(first(p.number,p.shirt_number,'—'))+'</b><span>'+esc(first(p.name,p.player?.name,'Player'))+'</span><small>'+esc(first(p.position,''))+'</small></li>').join('')+'</ul>':'<p class="detail-muted">No verified lineup was supplied for this match.</p>')+'</div>'};
@@ -73,4 +123,7 @@ document.querySelectorAll('[data-filter-link]').forEach(a=>a.addEventListener('c
 $('#menuBtn').addEventListener('click',()=>document.querySelector('.desktop-nav').classList.toggle('nav-open'));
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#installBtn').hidden=false});$('#installBtn').addEventListener('click',async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('#installBtn').hidden=true}});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
-$('#year').textContent=new Date().getFullYear();loadStandings();loadScorers();load();setInterval(()=>{if(dateKey(state.date)===dateKey(new Date()))load()},60000);
+$('#year').textContent=new Date().getFullYear();loadStandings();loadScorers();load();
+// SportScore edge-caches responses for 60 seconds: polling faster only repeats stale data.
+setInterval(()=>{if(document.visibilityState==='visible'&&dateKey(state.date)===dateKey(new Date())&&Date.now()-state.lastRefresh>=60000)load()},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&dateKey(state.date)===dateKey(new Date())&&Date.now()-state.lastRefresh>=60000)load()});
