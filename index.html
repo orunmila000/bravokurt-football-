@@ -1,50 +1,29 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07110f" />
-    <meta name="description" content="BravoKurt Football — live match centre, fixtures, results, competitions and football stories." />
-    <meta property="og:title" content="BravoKurt Football | The game, in full." />
-    <meta property="og:description" content="Follow the fixtures, the moments and the numbers." />
-    <meta property="og:type" content="website" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>BravoKurt Football | The game, in full.</title>
-  </head>
-  <body>
-    <div id="app">
-      <header class="topbar">
-        <a class="brand" href="#" aria-label="BravoKurt Football home"><span class="brand-mark">BK<span>•</span></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a>
-        <nav class="desktop-nav" aria-label="Main navigation">
-          <button class="nav-link active" data-view="scores">Scores</button>
-          <button class="nav-link" data-view="fixtures">Fixtures</button>
-          <button class="nav-link" data-view="competitions">Competitions</button>
-          <button class="nav-link" data-view="news">The Touchline</button>
-        </nav>
-        <div class="top-actions"><span class="live-indicator"><i></i> MATCH CENTRE</span><button class="icon-button" id="installBtn" aria-label="Install app" hidden>↓</button><button class="menu-button" id="menuBtn" aria-label="Open menu">☰</button></div>
-      </header>
-      <main>
-        <section class="hero">
-          <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> YOUR GAME. YOUR WORLD.</p><h1>The game,<br/><em>in full.</em></h1><p class="hero-sub">Every fixture. Every moment. Every story.<br/>Stay close to the football that moves you.</p><div class="hero-meta"><span class="hero-dot"></span><span>FOOTBALL, WITHOUT THE NOISE.</span></div></div>
-          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="ball">BK</div><div class="art-label">EST. FOR THE LOVE OF THE GAME</div><div class="art-number">01<span>/04</span></div></div>
-        </section>
-        <section class="ticker"><span class="ticker-label">ON THE RADAR</span><div class="ticker-track"><span>THE BEAUTIFUL GAME</span><b>✳</b><span>LIVE THE MOMENT</span><b>✳</b><span>KNOW THE NUMBERS</span><b>✳</b><span>THE BEAUTIFUL GAME</span></div></section>
-        <section class="content-section" id="mainContent">
-          <div class="section-heading"><div><p class="eyebrow">THE PITCH</p><h2 id="sectionTitle">Match centre</h2><div class="date-chip" id="todayLabel"></div></div><span class="subtle" id="dateContext">TODAY</span></div><div class="date-navigation"><button class="date-step" id="prevDate" aria-label="Previous day">←</button><button class="today-button" id="todayBtn">Today</button><label class="date-picker-label" for="dateInput">Choose date</label><input id="dateInput" type="date" /><button class="date-step" id="nextDate" aria-label="Next day">→</button></div>
-          <div class="filter-row" id="filters"><button class="filter active" data-filter="all">All matches</button><button class="filter" data-filter="live">Live</button><button class="filter" data-filter="upcoming">Upcoming</button><button class="filter" data-filter="finished">Finished</button></div>
-          <div class="match-grid" id="matchGrid"><div class="loading-card"><span class="loader"></span><p>Connecting to the match centre…</p></div></div>
-          <p class="source-note" id="sourceNote">Match data is supplied by OpenLigaDB where available. Coverage varies by competition.</p>
-        </section>
-        <div class="source-note" id="sourceNote">Match records are supplied by OpenLigaDB where available. Coverage varies by competition.</div>\n        <section class="feature-band"><div><p class="eyebrow">MORE THAN THE SCORE</p><h2>Know the game.<br/><em>Feel every moment.</em></h2></div><p>From the first whistle to the final table, BravoKurt brings the details closer — with fixtures, results, competition pages and stories built around the sport.</p></section>
-        <section class="content-section secondary" id="competitionSection"><div class="section-heading"><div><p class="eyebrow">FOLLOW THE RACE</p><h2>Competitions</h2></div><span class="subtle">SELECTED LEAGUES</span></div><div class="competition-grid"><article class="competition-card"><span class="competition-code">ENG</span><div><h3>Premier League</h3><p>England · League</p></div><span class="arrow">↗</span></article><article class="competition-card"><span class="competition-code">ESP</span><div><h3>La Liga</h3><p>Spain · League</p></div><span class="arrow">↗</span></article><article class="competition-card"><span class="competition-code">EUR</span><div><h3>Champions League</h3><p>Europe · Continental</p></div><span class="arrow">↗</span></article><article class="competition-card"><span class="competition-code">ITA</span><div><h3>Serie A</h3><p>Italy · League</p></div><span class="arrow">↗</span></article></div></section>
-        <section class="newsletter"><div><p class="eyebrow">THE TOUCHLINE</p><h2>Football never<br/>stops talking.</h2></div><p>Editorial, match stories and the conversations shaping the game. The Touchline is coming into focus.</p><span class="newsletter-tag">COMING SOON <i>↗</i></span></section>
-      </main>
-      <div class="match-modal" id="matchModal" hidden><section class="match-dialog" role="dialog" aria-modal="true" aria-labelledby="matchDialogTitle"><div class="modal-head"><h2 id="matchDialogTitle">Match centre</h2><button id="closeMatch" class="modal-close" aria-label="Close match details">×</button></div><div id="matchDetail"></div></section></div>\n      <footer><a class="brand footer-brand" href="#"><span class="brand-mark">BK<span>•</span></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a><p>Made for the love of football.</p><span>© <span id="year"></span> BRAVOKURT FOOTBALL</span></footer>
-    </div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
-</html>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110f"><meta name="description" content="BravoKurt Football — live football scores, fixtures, results, match details and competition records.">
+<meta property="og:title" content="BravoKurt Football | Live scores, fixtures & results"><meta property="og:description" content="Every match. Every result. Football in full."><meta property="og:type" content="website">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>BravoKurt Football | Live scores, fixtures & results</title>
+</head>
+<body><div id="app">
+<header class="topbar"><a class="brand" href="/" aria-label="BravoKurt Football home"><span class="brand-mark">BK<span>•</span></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a>
+<nav class="desktop-nav" aria-label="Main navigation"><a class="nav-link active" href="#mainContent">Scores</a><a class="nav-link" href="#mainContent" data-filter-link="upcoming">Fixtures</a><a class="nav-link" href="#competitionSection">Competitions</a></nav>
+<div class="top-actions"><span class="live-indicator"><i></i><span id="liveCount">FOOTBALL</span></span><span id="updatedAt" class="updated-at">Connecting…</span><button class="icon-button" id="installBtn" aria-label="Install app" hidden>↓</button><button class="menu-button" id="menuBtn" aria-label="Open menu">☰</button></div></header>
+<main>
+<section class="hero hero-compact"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> BRAVOKURT FOOTBALL</p><h1>Football.<br><em>In full.</em></h1><p class="hero-sub">Live scores, match results and fixtures — clearly organised, with real match information.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="ball">BK</div><div class="art-label">THE GAME, IN FULL</div></div></section>
+<section class="ticker"><span class="ticker-label">MATCH CENTRE</span><div class="ticker-track"><span>LIVE SCORES</span><b>✳</b><span>FIXTURES</span><b>✳</b><span>RESULTS</span><b>✳</b><span>COMPETITIONS</span></div></section>
+<section class="content-section" id="mainContent"><div class="section-heading"><div><p class="eyebrow">THE PITCH</p><h2 id="sectionTitle">Football scores</h2><div class="date-chip" id="todayLabel"></div></div><span class="subtle" id="dateContext">TODAY</span></div>
+<div class="date-navigation"><button class="date-step" id="prevDate" aria-label="Previous day">←</button><button class="today-button" id="todayBtn">Today</button><label class="date-picker-label" for="dateInput">Choose date</label><input id="dateInput" type="date"><button class="date-step" id="nextDate" aria-label="Next day">→</button></div>
+<div class="filter-row"><button class="filter active" data-filter="all">All matches</button><button class="filter" data-filter="live">● Live</button><button class="filter" data-filter="upcoming">Upcoming</button><button class="filter" data-filter="finished">Finished</button></div>
+<div class="match-grid" id="matchGrid"><div class="loading-card"><span class="loader"></span><p>Connecting to real football data…</p></div></div>
+<p class="source-note" id="sourceNote">Loading football feeds…</p></section>
+<section class="feature-band"><div><p class="eyebrow">THE DETAILS MATTER</p><h2>More than<br><em>the score.</em></h2></div><p>Open a match to explore the events, lineups and statistics actually published by the data provider. If a detail is not available, we say so — no invented records.</p></section>
+<section class="content-section secondary" id="competitionSection"><div class="section-heading"><div><p class="eyebrow">FOLLOW THE RACE</p><h2>Competitions</h2></div><span class="subtle">FOOTBALL ONLY</span></div><p class="competition-intro">Browse matches by date and competition. Competition coverage depends on the connected football data feeds.</p></section>
+</main>
+<div class="match-modal" id="matchModal" hidden><section class="match-dialog" role="dialog" aria-modal="true" aria-labelledby="matchDialogTitle"><div class="modal-head"><h2 id="matchDialogTitle">Match centre</h2><button id="closeMatch" class="modal-close" aria-label="Close match details">×</button></div><div id="matchDetail"></div></section></div>
+<footer><a class="brand footer-brand" href="/"><span class="brand-mark">BK<span>•</span></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a><p>Made for the love of football.</p><span>© <span id="year"></span> BRAVOKURT FOOTBALL</span></footer>
+</div><script type="module" src="/src/main.js"></script></body></html>
