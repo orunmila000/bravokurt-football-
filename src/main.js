@@ -1,5 +1,7 @@
 import './style.css';
 const API = 'https://api.openligadb.de';
+const SEASON = 2026;
+const COMPETITION_NAMES = [/bundesliga/i, /premier league/i, /la liga/i, /serie a/i, /ligue 1/i, /champions league/i];
 const state = { filter: 'all', view: 'scores', matches: [], loaded: false };
 const $ = (s) => document.querySelector(s);
 const date = new Date();
@@ -11,7 +13,8 @@ function statusOf(match) {
   if (result && match.matchIsFinished) return 'finished';
   if (match.matchIsFinished) return 'finished';
   const kickoff = new Date(match.matchDateTime);
-  return kickoff <= new Date() ? 'live' : 'upcoming';
+  const elapsed = Date.now() - kickoff.getTime();
+  return elapsed >= 0 && elapsed <= 3 * 60 * 60 * 1000 ? 'live' : 'upcoming';
 }
 function scoreOf(match) {
   const result = [...(match.matchResults || [])].sort((a,b) => (b.resultTypeID || 0) - (a.resultTypeID || 0))[0];
@@ -32,24 +35,36 @@ function render() {
   }).join('');
 }
 async function loadMatches() {
+  $('#matchGrid').innerHTML = '<div class="loading-card"><span class="loader"></span><p>Connecting to the match centre…</p></div>';
   try {
-    const leagueIds = [426, 433, 436, 442];
-    const requests = leagueIds.map(id => fetch(`${API}/getmatchdata/${id}`, {headers:{'Accept':'application/json'}}).then(r => r.ok ? r.json() : []).catch(() => []));
-    const results = await Promise.all(requests);
+    const leagueResponse = await fetch(`${API}/getavailableleagues/${SEASON}`, {headers:{'Accept':'application/json'}});
+    if (!leagueResponse.ok) throw new Error('Competition catalogue unavailable');
+    const catalogue = await leagueResponse.json();
+    const leagues = (Array.isArray(catalogue) ? catalogue : []).filter(l =>
+      l.sport?.sportName?.toLowerCase().includes('fußball') &&
+      COMPETITION_NAMES.some(pattern => pattern.test(l.leagueName || ''))
+    );
+    const unique = [...new Map(leagues.map(l => [l.leagueShortcut, l])).values()].slice(0, 8);
+    const results = await Promise.all(unique.map(async league => {
+      const response = await fetch(`${API}/getmatchdata/${encodeURIComponent(league.leagueShortcut)}/${SEASON}`, {headers:{'Accept':'application/json'}});
+      if (!response.ok) return [];
+      return response.json();
+    }));
     const all = results.flat().filter(m => m && m.matchDateTime);
-    const start = new Date(); start.setDate(start.getDate() - 1);
-    const end = new Date(); end.setDate(end.getDate() + 7);
-    state.matches = all.filter(m => new Date(m.matchDateTime) >= start && new Date(m.matchDateTime) <= end)
+    const startDate = new Date(); startDate.setDate(startDate.getDate() - 1);
+    const endDate = new Date(); endDate.setDate(endDate.getDate() + 7);
+    state.matches = all.filter(m => new Date(m.matchDateTime) >= startDate && new Date(m.matchDateTime) <= endDate)
       .sort((a,b) => new Date(a.matchDateTime) - new Date(b.matchDateTime));
     state.loaded = true;
-    $('#sourceNote').textContent = 'Source: OpenLigaDB · Selected competition coverage only. Match data may be delayed; team artwork and competition coverage are subject to separate rights.';
+    $('#sourceNote').textContent = `Source: OpenLigaDB · ${unique.length} selected competition feeds checked for the 2026/27 season. Coverage and update speed vary by league; no third-party crests are reproduced.`;
     render();
   } catch {
+    state.loaded = true;
     $('#matchGrid').innerHTML = '<div class="empty-card"><span class="empty-icon">↗</span><h3>Match data is unavailable</h3><p>We could not reach the current data source. No scores are being guessed or generated. Please try again shortly.</p><button class="retry-button" id="retryBtn">Try again</button></div>';
     $('#retryBtn')?.addEventListener('click', loadMatches);
   }
-  if (!state.matches.length && state.loaded) {
-    $('#matchGrid').innerHTML = '<div class="empty-card"><span class="empty-icon">◎</span><h3>No verified matches returned</h3><p>The connected open-data feed did not return matches for its selected leagues in this date window. This is not a claim that no football is being played worldwide.</p><button class="retry-button" id="retryBtn">Refresh data</button></div>';
+  if (!state.matches.length && state.loaded && !$('#retryBtn')) {
+    $('#matchGrid').innerHTML = '<div class="empty-card"><span class="empty-icon">◎</span><h3>No verified matches returned</h3><p>The connected open-data feed returned no matches for its selected competitions in this date window. This is not a claim that no football is being played worldwide.</p><button class="retry-button" id="retryBtn">Refresh data</button></div>';
     $('#retryBtn')?.addEventListener('click', loadMatches);
   }
 }
