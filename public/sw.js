@@ -1,5 +1,5 @@
-const CACHE = 'bravokurt-shell-v3';
-const CORE = ['/', '/manifest.webmanifest', '/favicon.svg', '/icon.svg'];
+const CACHE = 'bravokurt-shell-v4';
+const CORE = ['/', '/manifest.webmanifest', '/favicon.svg', '/icon.svg', '/social-preview.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -24,7 +24,6 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first documents prevent an old cached homepage hiding deployments.
   if (request.mode === 'navigate' || url.pathname === '/') {
     event.respondWith(
       fetch(request)
@@ -39,7 +38,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Vite assets are content-hashed, so cache-first is safe for offline reloads.
   event.respondWith(
     caches.match(request).then(cached => cached || fetch(request).then(response => {
       if (!response.ok) return response;
