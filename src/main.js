@@ -1,4 +1,5 @@
 import './style.css';
+import { normalizeMatch as normalize, getMatchRows, utcDatesForWATDate } from './football-data.js';
 
 const SPORT='https://sportscore.com/api/widget';
 const OPEN='https://api.openligadb.de';
@@ -11,18 +12,6 @@ const fmt=(d,o={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>new 
 const time=d=>fmt(d,{hour:'2-digit',minute:'2-digit',hour12:false})+' WAT';
 const arr=v=>Array.isArray(v)?v:[];
 const first=(...v)=>v.find(x=>x!==undefined&&x!==null&&x!=='');
-function normalize(m,source='SportScore'){
- const homeObj=m.home||m.home_team||m.homeTeam||m.team1||m.teams?.home||{},awayObj=m.away||m.away_team||m.awayTeam||m.team2||m.teams?.away||{};
- const home=first(m.home_team?.name,m.home_team?.team_name,typeof m.home_team==='string'?m.home_team:null,m.homeTeam?.name,m.home?.name,m.team1?.name,m.team1?.teamName,m.teams?.home?.name,typeof m.home==='string'?m.home:null,'Home');
- const away=first(m.away_team?.name,m.away_team?.team_name,typeof m.away_team==='string'?m.away_team:null,m.awayTeam?.name,m.away?.name,m.team2?.name,m.team2?.teamName,m.teams?.away?.name,typeof m.away==='string'?m.away:null,'Away');
- const so=typeof m.status==='object'?(m.status||{}):{},rawStatus=String(first(so.short,so.long,m.match_status,m.state,typeof m.status==='string'?m.status:'')).toLowerCase();
- const halfTime=/(half.?time|halftime|\bht\b|break)/.test(rawStatus),finished=/(finished|full.?time|\bft\b|complete|ended)/.test(rawStatus)||m.matchIsFinished===true;
- const live=/(live|in[._ -]?(play|progress)|started|\b1h\b|\b2h\b|extra[._ -]?time|penalty[._ -]?shootout|1st[ _-]?half|2nd[ _-]?half|first[ _-]?half|second[ _-]?half)/.test(rawStatus)||m.is_live===true||m.live===true||halfTime;
- const sc=m.score||m.scores||{},rawKickoff=first(m.kickoff_utc,m.kickoff,m.start_time,m.date,m.matchDateTime,m.fixture?.date,m.start?.date,typeof m.time==='string'?m.time:null,m.timestamp),kickoff=typeof rawKickoff==='number'?new Date(rawKickoff<1000000000000?rawKickoff*1000:rawKickoff).toISOString():rawKickoff;
- const hs=first(sc.live?.home,sc.current?.home,sc.fulltime?.home,sc.full_time?.home,sc.final?.home,sc.home?.total,sc.home?.goals,sc.home,m.result?.home,m.home_score,m.homeScore,m.goals?.home,m.matchResults?.find?.(r=>r.resultTypeID===2)?.pointsTeam1);
- const as=first(sc.live?.away,sc.current?.away,sc.fulltime?.away,sc.full_time?.away,sc.final?.away,sc.away?.total,sc.away?.goals,sc.away,m.result?.away,m.away_score,m.awayScore,m.goals?.away,m.matchResults?.find?.(r=>r.resultTypeID===2)?.pointsTeam2);
- return {...m,_source:source,_home:String(home),_away:String(away),_homeLogo:first(homeObj.logo,homeObj.crest,homeObj.image,m.home_logo,m.homeTeamLogo,m.team1?.logo,m.teams?.home?.logo),_awayLogo:first(awayObj.logo,awayObj.crest,awayObj.image,m.away_logo,m.awayTeamLogo,m.team2?.logo,m.teams?.away?.logo),_league:first(typeof m.competition==='string'?m.competition:null,m.competition?.name,m.competition_name,m.league?.name,typeof m.league==='string'?m.league:null,m.leagueName,m.tournament?.name,'Football'),_leagueLogo:first(m.competition?.logo,m.league?.logo,m.competition_logo),_leagueSlug:first(m.competition?.slug,m.league?.slug,m.competition_slug,m.leagueSlug),_date:kickoff,_rawStatus:rawStatus,_live:live,_halfTime:halfTime,_finished:finished,_hs:hs,_as:as,_slug:first(m.slug,m.match_slug,m.id_slug,m.fixture?.slug),_minute:first(m.minute,m.elapsed,m.time?.elapsed,so.elapsed,m.elapsed_time,m.clock),_id:first(m.id,m.match_id,m.matchID,m.fixture?.id),_events:arr(m.timeline||m.events||m.goals)};
-}
 async function getJSON(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 async function getCachedJSON(url,ttl=30*60*1000){
  const key='bravokurt-football:api-cache:'+url;
@@ -34,11 +23,7 @@ async function getCachedJSON(url,ttl=30*60*1000){
  try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),data}))}catch(e){console.warn('API cache write failed',e)}
  return data;
 }
-function getSportMatches(data){
- const candidates=[Array.isArray(data)?data:null,data?.matches,data?.fixtures,data?.results,data?.data?.matches,data?.data?.fixtures,data?.data?.results,data?.data?.items,data?.data,data?.items];
- const rows=candidates.find(Array.isArray)||[];
- return rows.map(m=>normalize(m,'SportScore'));
-}
+function getSportMatches(data){return getMatchRows(data).map(m=>normalize(m,'SportScore'));}
 async function loadLive(){try{
  const data=await getJSON(SPORT+'/matches/?sport=football&limit=50');
  return getSportMatches(data).filter(m=>m._live);
@@ -47,10 +32,7 @@ async function loadLive(){try{
 async function loadSportDate(date){
  // The daily fixtures endpoint is the correct source for exact historical and future matchdays.
  // WAT runs from 23:00 UTC on the previous date through 22:59 UTC on the selected date.
- const [year,month,day]=date.split('-').map(Number);
- const localNoon=new Date(Date.UTC(year,month-1,day,12));
- const utcDays=[new Date(localNoon.getTime()-86400000),localNoon];
- const dayKeys=utcDays.map(d=>d.toISOString().slice(0,10));
+ const dayKeys=utcDatesForWATDate(date);
  const ttl=dateKey(new Date())===date?60000:(new Date(date+'T12:00:00Z')<new Date(Date.now()-7*86400000)?24*60*60*1000:5*60*1000);
  const responses=await Promise.allSettled(dayKeys.map(dayKey=>getCachedJSON('https://sportscore.com/api/v1/fixtures/?sport=football&date='+dayKey+'&limit=100',ttl)));
  const successful=responses.filter(r=>r.status==='fulfilled');
@@ -81,7 +63,7 @@ async function loadOpenDate(date){
   groups.push(...batch);
  }
  if(failures===unique.length)throw new Error('OpenLigaDB archive requests all failed');
- return groups.flat().filter(m=>m.matchDateTime&&dateKey(m.matchDateTime)===date).map(m=>normalize(m,'OpenLigaDB'));
+ return groups.flat().filter(m=>m&&typeof m==='object'&&(m.matchDateTimeUTC||m.matchDateTime)).map(m=>normalize(m,'OpenLigaDB')).filter(m=>m._date&&dateKey(m._date)===date);
 }
 
 function minuteLabel(value){
