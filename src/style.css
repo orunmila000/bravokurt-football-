@@ -51,3 +51,29 @@ body.modal-open{overflow:hidden}
 .competition-intro{color:var(--muted);font-size:12px;line-height:1.8}
 .nav-link{text-decoration:none}
 @media(max-width:760px){.hero-compact{grid-template-columns:1fr;min-height:auto;padding-top:30px;padding-bottom:20px}.hero-compact .hero-art{height:160px;grid-row:1}.hero-compact .hero-copy{grid-row:2}.hero-compact h1{font-size:54px}.hero-compact .ball{height:100px;width:100px;font-size:30px}.hero-compact .orbit-one{width:210px;height:130px}.hero-compact .orbit-two{width:150px;height:180px}.match-grid{grid-template-columns:1fr}.updated-at{display:none}}
+
+
+/* Football match-centre details, official crests, standings and player leaders */
+.team-crest{width:29px;height:29px;object-fit:contain;flex:none;background:#17251e;border-radius:50%;padding:3px}
+.league-crest{width:16px;height:16px;object-fit:contain;vertical-align:middle;margin-right:5px}
+.detail-scoreboard .team-crest{width:54px;height:54px;padding:5px}
+.competition-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}
+.standings-panel{background:#101c19;border:1px solid var(--line);padding:14px;min-height:90px}
+.table-scroll{overflow-x:auto}
+.league-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px;font-variant-numeric:tabular-nums}
+.league-table th{font-size:9px;letter-spacing:1px;color:#8f9d94;text-align:center;padding:12px 9px;border-bottom:1px solid var(--line)}
+.league-table th:nth-child(2),.league-table td:nth-child(2){text-align:left}
+.league-table td{text-align:center;padding:12px 9px;border-bottom:1px solid rgba(230,242,232,.07);color:#cbd4cd}
+.league-table td:first-child{color:var(--lime)}
+.club-cell{display:flex;align-items:center;gap:9px;min-width:145px}
+.club-cell img{width:20px;height:20px;object-fit:contain}
+.scorer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.scorer-row{display:flex;align-items:center;gap:12px;padding:12px;background:#14221b;border:1px solid var(--line);min-width:0}
+.scorer-rank{color:var(--lime);font:700 14px var(--serif);width:20px}
+.player-photo,.player-placeholder{width:38px;height:38px;object-fit:cover;border-radius:50%;background:#263a2e;display:grid;place-items:center;flex:none}
+.scorer-name{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:11px}
+.scorer-name b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scorer-name small{color:var(--muted);font-size:9px}
+.scorer-goals{margin-left:auto;color:var(--lime);font:700 19px var(--serif)}
+.highlight-link{display:inline-flex;align-items:center;gap:9px;padding:12px 16px;background:var(--lime);color:#102015;font-size:11px;font-weight:800}
+@media(max-width:640px){.scorer-list{grid-template-columns:1fr}.competition-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.competition-tabs .filter{flex:none}.detail-scoreboard .team-crest{width:42px;height:42px}}
