@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">BravoKurt Football — Every Match. In Full.</title>
+<desc id="desc">Live football scores, fixtures, results and match details from BravoKurt.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102b4b"/><stop offset=".55" stop-color="#071321"/><stop offset="1" stop-color="#030812"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#1d6d63" stop-opacity=".55"/><stop offset="1" stop-color="#1d6d63" stop-opacity="0"/></radialGradient>
+  <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0ff9a"/><stop offset="1" stop-color="#83d63c"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset="1" stop-color="#c18a27"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="990" cy="240" r="440" fill="url(#glow)"/>
+<path d="M0 495Q280 425 600 492T1200 470V630H0Z" fill="#0b281e" opacity=".85"/>
+<path d="M0 526Q300 462 600 520T1200 500" fill="none" stroke="#7bcf43" stroke-opacity=".3" stroke-width="2"/>
+<g transform="translate(115 120)">
+  <rect width="250" height="250" rx="54" fill="#071321" stroke="#d8e7f4" stroke-opacity=".2" stroke-width="3"/>
+  <path d="m125 24 22 20 33-4 10 31 28 19-11 32 15 30-24 25 4 34-33 13-17 31-34-6-26 19-26-21-34 5-12-32-29-18 10-33-16-29 23-27-3-34 33-13 17-30 33 6Z" fill="url(#gold)"/>
+  <path d="m125 48 17 15 26-3 8 24 22 14-9 25 11 23-18 20 3 26-25 10-13 23-26-5-20 15-20-16-26 4-9-25-22-14 8-25-12-22 18-21-2-26 25-10 13-23 26 5Z" fill="#0b1829"/>
+  <path d="m84 117 25-22 25 9 8 29-20 23-29-8Z" fill="#f7fafc" stroke="#14233a" stroke-width="5"/>
+  <path d="m134 104 26-8 17 20-7 28-27 7-19-18Z" fill="#f7fafc" stroke="#14233a" stroke-width="5"/>
+  <path d="m88 148 27 8 8 26-20 18-25-13-6-23Z" fill="#f7fafc" stroke="#14233a" stroke-width="5"/>
+  <path d="m146 151 27-7 15 21-10 27-29 1-18-22Z" fill="#f7fafc" stroke="#14233a" stroke-width="5"/>
+  <path d="M73 184 125 170 178 184 169 218 125 234 82 218Z" fill="url(#lime)"/>
+  <text x="125" y="213" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="900" letter-spacing="-4" fill="#071321">BK</text>
+  <path d="m86 66 12-24 16 15 11-29 13 29 16-15 12 24" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g font-family="Arial,sans-serif">
+  <text x="425" y="205" fill="#f5f8f5" font-size="76" font-weight="800" letter-spacing="-3">Bravo<tspan fill="#a8ed55">Kurt</tspan></text>
+  <text x="430" y="260" fill="#c9d8e4" font-size="25" font-weight="700" letter-spacing="10">FOOTBALL</text>
+  <rect x="430" y="296" width="76" height="5" rx="2.5" fill="#a8ed55"/>
+  <text x="430" y="372" fill="#f7faf7" font-size="44" font-weight="800">Every match.</text>
+  <text x="430" y="426" fill="#a8ed55" font-size="44" font-weight="800">In full.</text>
+  <text x="430" y="482" fill="#b6c5d0" font-size="23">Live scores  •  Fixtures  •  Results  •  Match details</text>
+  <text x="430" y="555" fill="#8298a8" font-size="17" letter-spacing="3">BRAVOKURT-FOOTBALL.ONRENDER.COM</text>
+</g>
+<circle cx="1080" cy="92" r="8" fill="#a8ed55"/><circle cx="1110" cy="92" r="4" fill="#d8a944"/>
+</svg>
