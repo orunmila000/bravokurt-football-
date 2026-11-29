@@ -83,3 +83,34 @@ body.modal-open{overflow:hidden}
 .status-legend span{white-space:nowrap}.legend-live{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff7068;margin-right:5px;box-shadow:0 0 8px #ff706888}
 .match-status.live{font-weight:800}.match-status.finished{font-weight:700;color:#aab7af}.match-status.upcoming{color:var(--lime)}
 @media(max-width:640px){.status-legend{gap:9px 13px;font-size:8px}}
+
+
+/* Sofascore-inspired information hierarchy: date rail, competition groups, compact score rows */
+.date-shortcuts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:-8px 0 22px;padding:0 2px}
+.date-shortcut{border:1px solid var(--line);background:#0d1915;color:#aab7af;padding:9px 13px;font-size:10px;border-radius:4px;cursor:pointer;transition:.15s}
+.date-shortcut:hover,.date-shortcut.active{border-color:var(--lime);color:var(--lime);background:#18261c}
+.wat-clock{margin-left:auto;color:#c6f36b;font-size:10px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.match-summary{font-size:10px;color:#9aa9a1;margin:-5px 0 15px;font-variant-numeric:tabular-nums}
+.league-match-group{grid-column:1/-1;background:#0d1915;border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:9px}
+.league-group-heading{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:#13221b;border-bottom:1px solid var(--line);font-size:11px}
+.league-group-heading b{font-weight:700;color:#edf3ed}
+.league-group-heading span{font-size:8px;letter-spacing:1px;color:#84938a}
+.league-match-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.league-match-cards .match-card{background:transparent;border:0;border-bottom:1px solid rgba(230,242,232,.07);border-radius:0;padding:15px 16px;min-width:0}
+.league-match-cards .match-card:nth-child(odd){border-right:1px solid rgba(230,242,232,.07)}
+.league-match-cards .match-card:hover{background:#14241c;transform:none}
+.league-match-cards .teams{padding:17px 0;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.league-match-cards .team{font-size:11px;gap:8px}
+.league-match-cards .score{font-size:17px;min-width:42px;text-align:center}
+.league-match-cards .match-bottom{font-size:9px}
+.match-status{font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+ .date-shortcuts{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;margin-bottom:16px}
+ .date-shortcut{flex:none;padding:9px 11px}
+ .wat-clock{margin-left:0;padding:0 6px}
+ .league-match-cards{grid-template-columns:1fr}
+ .league-match-cards .match-card:nth-child(odd){border-right:0}
+ .league-match-cards .match-card{padding:15px 13px}
+ .league-match-cards .teams{padding:14px 0}
+ .match-summary{line-height:1.6}
+}
