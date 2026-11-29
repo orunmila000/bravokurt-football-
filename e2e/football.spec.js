@@ -32,7 +32,7 @@ async function mockFeeds(page) {
     if (url.pathname === '/api/widget/match/') {
       return route.fulfill({json:{match:{
         id:102,slug:'match-102',home:'Harbour FC',away:'Riverside FC',
-        competition:'Premier League',kickoff:`${today}T12:00:00Z',
+        competition:'Premier League',kickoff:`${today}T12:00:00Z`,
         status:'finished',home_score:2,away_score:1,
         events:[{minute:23,type:'goal',player_name:'Sample Striker',team:'Harbour FC'}],
         lineups:{home:{players:[{number:9,name:'Sample Striker',position:'Forward'}]},away:{players:[{number:1,name:'Sample Keeper',position:'Goalkeeper'}]}},
