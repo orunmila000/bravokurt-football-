@@ -39,7 +39,19 @@ function status(m){const s=m._rawStatus||'';if(m._halfTime||/half.?time|halftime
 function score(m){if(m._hs!==undefined&&m._as!==undefined)return esc(m._hs)+' – '+esc(m._as);return '— : —'}
 function crest(src,name){return src?'<img class="team-crest" src="'+esc(src)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;team-badge&quot;>'+esc(String(name||'FC').slice(0,2).toUpperCase())+'</span>\'">':'<span class="team-badge">'+esc(String(name||'FC').slice(0,2).toUpperCase())+'</span>'}
 function statusClass(m){return m._live?'live':m._finished?'finished':m._date&&new Date(m._date)>Date.now()?'upcoming':'unconfirmed'}
-function dateUI(){$('#todayLabel').textContent=fmt(state.date);$('#dateInput').value=dateKey(state.date);$('#dateContext').textContent=dateKey(state.date)===dateKey(new Date())?'TODAY':dateKey(state.date)}
+function relativeDateLabel(d){
+ const target=new Date(dateKey(d)+'T12:00:00Z'),now=new Date(dateKey(new Date())+'T12:00:00Z');
+ const diff=Math.round((target-now)/86400000);
+ if(diff===0)return 'TODAY'; if(diff===-1)return 'YESTERDAY'; if(diff===1)return 'TOMORROW';
+ if(diff<=-7&&diff>-14)return 'LAST WEEK'; if(diff>=7&&diff<14)return 'NEXT WEEK';
+ return diff<0?'PAST RESULTS':'UPCOMING FIXTURES';
+}
+function dateUI(){
+ $('#todayLabel').textContent=fmt(state.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('#dateInput').value=dateKey(state.date);
+ $('#dateContext').textContent=relativeDateLabel(state.date);
+ document.querySelectorAll('[data-date-offset]').forEach(b=>b.classList.toggle('active',Number(b.dataset.dateOffset)===Math.round((new Date(dateKey(state.date)+'T12:00:00Z')-new Date(dateKey(new Date())+'T12:00:00Z'))/86400000)));
+}
 function visibleMatches(){let list=state.matches;if(state.filter==='live')list=list.filter(m=>m._live);if(state.filter==='finished')list=list.filter(m=>m._finished);if(state.filter==='upcoming')list=list.filter(m=>!m._live&&!m._finished&&m._date&&new Date(m._date)>Date.now());return list.sort((a,b)=>new Date(a._date)-new Date(b._date))}
 function render(){dateUI();const rows=visibleMatches(),liveCount=state.matches.filter(m=>m._live).length;$('#liveCount').textContent=liveCount+' LIVE';$('#matchGrid').innerHTML=rows.length?rows.map(m=>{const st=status(m);return '<button class="match-card match-open" data-id="'+esc(m._id||m._slug||'')+'" type="button"><div class="match-top"><span class="league-name">'+(m._leagueLogo?'<img class="league-crest" src="'+esc(m._leagueLogo)+'" alt="">':'🏆 ')+esc(m._league)+'</span><span class="match-status '+statusClass(m)+'">'+(m._live?'<span class="live-pulse"></span>':'')+esc(st)+(m._live&&m._minute?' · '+esc(m._minute)+'′':'')+'</span></div><div class="teams"><div class="team">'+crest(m._homeLogo,m._home)+'<span>'+esc(m._home)+'</span></div><strong class="score">'+score(m)+'</strong><div class="team away">'+crest(m._awayLogo,m._away)+'<span>'+esc(m._away)+'</span></div></div><div class="match-bottom"><span>'+(m._date?time(m._date):'Kick-off TBC')+'</span><span>Match centre ↗</span></div></button>'}).join(''):'<div class="empty-card"><span class="empty-icon">⚽</span><h3>No matches in this view</h3><p>'+(state.filter==='live'?'There are no verified live matches in the current feed.':'No records were returned for this date. Try another date.')+'</p></div>';$('#matchGrid').querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>openMatch(b.dataset.id)));$('#sourceNote').innerHTML='Live scores and match details: <a href="https://sportscore.com/" rel="dofollow">Powered by SportScore</a>. Historical league records are supplemented by OpenLigaDB. All displayed times use West Africa Time (WAT). Coverage varies by competition.'}
 async function load(){
