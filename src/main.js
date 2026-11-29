@@ -9,12 +9,12 @@ $('#todayLabel').textContent = new Intl.DateTimeFormat('en', { weekday: 'long', 
 $('#year').textContent = date.getFullYear();
 
 function statusOf(match) {
-  const result = match.matchResults?.find(r => r.resultTypeID === 2) || match.matchResults?.[0];
-  if (result && match.matchIsFinished) return 'finished';
-  if (match.matchIsFinished) return 'finished';
-  const kickoff = new Date(match.matchDateTime);
-  const elapsed = Date.now() - kickoff.getTime();
-  return elapsed >= 0 && elapsed <= 3 * 60 * 60 * 1000 ? 'live' : 'upcoming';
+  // Do not infer live status from kickoff time. OpenLigaDB's basic match record
+  // does not provide a verified in-play clock/current-score stream.
+  if (match.matchIsFinished === true) return 'finished';
+  const kickoff = new Date(match.matchDateTime).getTime();
+  if (Number.isFinite(kickoff) && kickoff > Date.now()) return 'upcoming';
+  return 'unconfirmed';
 }
 function scoreOf(match) {
   const result = [...(match.matchResults || [])].sort((a,b) => (b.resultTypeID || 0) - (a.resultTypeID || 0))[0];
@@ -30,8 +30,8 @@ function render() {
   }
   grid.innerHTML = items.slice(0, 18).map(m => {
     const status = statusOf(m), score = scoreOf(m), time = new Date(m.matchDateTime);
-    const timeText = status === 'finished' ? 'FULL TIME' : status === 'live' ? 'IN PROGRESS' : new Intl.DateTimeFormat('en', {hour:'2-digit', minute:'2-digit'}).format(time);
-    return `<article class="match-card"><div class="match-top"><span class="league-name">${esc(m.leagueName || 'Football')}</span><span class="match-status ${status}">${status === 'live' ? '<i></i> LIVE' : status === 'finished' ? 'FT' : 'UPCOMING'}</span></div><div class="teams"><div class="team"><span class="team-badge">${esc((m.team1?.teamName || 'T').slice(0,2).toUpperCase())}</span><span>${esc(m.team1?.teamName || 'Home team')}</span></div><strong class="score">${score ? score[0] + ' — ' + score[1] : '— : —'}</strong><div class="team away"><span class="team-badge">${esc((m.team2?.teamName || 'T').slice(0,2).toUpperCase())}</span><span>${esc(m.team2?.teamName || 'Away team')}</span></div></div><div class="match-bottom"><span>${esc(timeText)}</span><span>${esc(m.group?.groupName || 'Matchday')}</span></div></article>`;
+    const timeText = status === 'finished' ? 'FULL TIME' : status === 'unconfirmed' ? 'STATUS NOT CONFIRMED' : new Intl.DateTimeFormat('en', {hour:'2-digit', minute:'2-digit'}).format(time);
+    return `<article class="match-card"><div class="match-top"><span class="league-name">${esc(m.leagueName || 'Football')}</span><span class="match-status ${status}">${status === 'unconfirmed' ? 'STATUS UNCONFIRMED' : status === 'finished' ? 'FT' : 'UPCOMING'}</span></div><div class="teams"><div class="team"><span class="team-badge">${esc((m.team1?.teamName || 'T').slice(0,2).toUpperCase())}</span><span>${esc(m.team1?.teamName || 'Home team')}</span></div><strong class="score">${score ? score[0] + ' — ' + score[1] : '— : —'}</strong><div class="team away"><span class="team-badge">${esc((m.team2?.teamName || 'T').slice(0,2).toUpperCase())}</span><span>${esc(m.team2?.teamName || 'Away team')}</span></div></div><div class="match-bottom"><span>${esc(timeText)}</span><span>${esc(m.group?.groupName || 'Matchday')}</span></div></article>`;
   }).join('');
 }
 async function loadMatches() {
@@ -56,7 +56,7 @@ async function loadMatches() {
     state.matches = all.filter(m => new Date(m.matchDateTime) >= startDate && new Date(m.matchDateTime) <= endDate)
       .sort((a,b) => new Date(a.matchDateTime) - new Date(b.matchDateTime));
     state.loaded = true;
-    $('#sourceNote').textContent = `Source: OpenLigaDB · ${unique.length} selected competition feeds checked for the 2026/27 season. Coverage and update speed vary by league; no third-party crests are reproduced.`;
+    $('#sourceNote').textContent = `Source: OpenLigaDB (ODbL 1.0). ${unique.length} selected competition feeds checked for the 2026/27 season. This feed does not verify in-play scores; past kickoffs are marked unconfirmed, never falsely labelled LIVE.`;
     render();
   } catch {
     state.loaded = true;
