@@ -13,7 +13,7 @@ const first=(...v)=>v.find(x=>x!==undefined&&x!==null&&x!=='');
 function normalize(m,source='SportScore'){
  const home=first(m.home_team,m.homeTeam,m.team1?.name,m.team1?.teamName,m.home?.name,m.teams?.home?.name,'Home');
  const away=first(m.away_team,m.awayTeam,m.team2?.name,m.team2?.teamName,m.away?.name,m.teams?.away?.name,'Away');
- const rawStatus=String(first(m.status,m.match_status,m.state,m.status?.short,'')).toLowerCase();
+ const rawStatus=String(first(m.status?.short,m.status?.long,m.match_status,m.state,m.status,'')).toLowerCase();
  const live=/(live|in.play|1h|2h|half|extra.time|pen)/.test(rawStatus)||m.is_live===true||m.live===true;
  const finished=/(finished|full.time|ft|complete|ended)/.test(rawStatus)||m.matchIsFinished===true;
  const kickoff=first(m.kickoff_utc,m.kickoff,m.start_time,m.date,m.matchDateTime,m.fixture?.date);
