@@ -28,6 +28,9 @@ The current data adapter requests selected league match data from [OpenLigaDB](h
 ## Not yet implemented
 This first foundation is not a completed production platform. Native iOS/Android applications, push notification delivery, full competition/team/player databases, match detail event feeds, editorial CMS, search, automated tests, full accessibility audit, verified icon assets, ad network tags and production deployment remain to be built and verified. No publisher IDs or API credentials have been invented.
 
+## Preview deployment
+The initial website foundation is deployed on Render: https://bravokurt-football.onrender.com
+
 ## Deployment
 Configured for a Node/Vite build on a static hosting provider:
 - Build command: `npm install && npm run build`
