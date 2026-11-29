@@ -1,7 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="92" fill="#07110f"/>
-  <rect x="42" y="42" width="428" height="428" rx="58" fill="none" stroke="#c6f36b" stroke-width="14"/>
-  <path d="M118 128h276v256H118z" fill="#0c1c17" stroke="#1e392b" stroke-width="4"/>
-  <text x="256" y="302" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="174" letter-spacing="-12" fill="#c6f36b">BK</text>
-  <circle cx="420" cy="92" r="18" fill="#c6f36b"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102c50"/>
+      <stop offset="1" stop-color="#050b17"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#fff0a8"/>
+      <stop offset="1" stop-color="#c9952f"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8ff82"/>
+      <stop offset="1" stop-color="#82cf35"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="17" y="17" width="478" height="478" rx="98" fill="none" stroke="#d9e8f6" stroke-opacity=".18" stroke-width="3"/>
+  <path d="M256 53 301 89 356 81 371 132 418 162 399 213 424 257 391 298 397 351 345 370 319 419 265 410 224 441 183 407 128 413 109 362 62 333 78 280 51 237 84 195 81 142 134 125 160 78 213 91Z" fill="url(#gold)" stroke="#fff0b6" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M256 91 291 120 337 113 350 155 388 180 373 222 393 258 366 291 370 334 328 349 307 389 264 382 230 406 196 378 151 383 135 341 97 317 110 275 88 239 115 205 112 162 155 148 176 110 220 121Z" fill="#0a1424" stroke="#f4d778" stroke-width="4"/>
+  <path d="M180 178 211 151 244 167 256 205 231 235 192 225Z" fill="#f8fafc" stroke="#14233a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m211 151 15-29 31 7 13 30-26 8Z" fill="#f8fafc" stroke="#14233a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m270 159 34-12 23 25-9 37-35 9-26-22Z" fill="#f8fafc" stroke="#14233a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m192 225 39 10 11 37-28 26-35-18-9-32Z" fill="#f8fafc" stroke="#14233a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m283 218 35-9 20 29-13 36-39 1-24-29Z" fill="#f8fafc" stroke="#14233a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M154 304 256 278 358 304 344 362 256 393 168 362Z" fill="url(#lime)" stroke="#f1f9d9" stroke-width="5" stroke-linejoin="round"/>
+  <text x="256" y="354" text-anchor="middle" font-family="Arial,sans-serif" font-size="88" font-weight="900" letter-spacing="-8" fill="#081426">BK</text>
+  <path d="m181 111 17-37 22 24 36-43 36 43 22-24 17 37" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="181" cy="111" r="9" fill="#fff0a8"/><circle cx="256" cy="55" r="10" fill="#fff0a8"/><circle cx="331" cy="111" r="9" fill="#fff0a8"/>
+  <circle cx="422" cy="92" r="12" fill="#b8f05a"/>
 </svg>
