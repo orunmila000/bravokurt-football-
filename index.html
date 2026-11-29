@@ -1,18 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07110f"><meta name="description" content="BravoKurt Football — live football scores, fixtures, results, match details and competition records.">
-<meta property="og:title" content="BravoKurt Football | Live scores, fixtures & results"><meta property="og:description" content="Every match. Every result. Football in full."><meta property="og:type" content="website">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Follow every match with live football scores, fixtures, full-time results and match details. Clear, reliable football coverage from BravoKurt.">
+<meta name="application-name" content="BravoKurt Football">
+<meta name="apple-mobile-web-app-title" content="BravoKurt">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:site_name" content="BravoKurt Football">
+<meta property="og:title" content="BravoKurt Football — Every Match. In Full.">
+<meta property="og:description" content="Live football scores, fixtures, results and match details — all in one place. Follow the game with BravoKurt.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bravokurt-football.onrender.com/">
+<meta property="og:image" content="https://bravokurt-football.onrender.com/social-preview.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BravoKurt Football — live scores, fixtures and results">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BravoKurt Football — Every Match. In Full.">
+<meta name="twitter:description" content="Live football scores, fixtures, results and match details — all in one place.">
+<meta name="twitter:image" content="https://bravokurt-football.onrender.com/social-preview.svg">
+<link rel="canonical" href="https://bravokurt-football.onrender.com/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>BravoKurt Football | Live scores, fixtures & results</title>
 </head>
 <body><div id="app">
-<header class="topbar"><a class="brand" href="/" aria-label="BravoKurt Football home"><span class="brand-mark">BK<span>•</span></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a>
+<header class="topbar"><a class="brand" href="/" aria-label="BravoKurt Football home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M12 23 32 7l20 16-4 29H16z" fill="#c6f36b"/><path d="M17 25 32 13l15 12-3 22H20z" fill="#0b1713"/><path d="m23 18 3-8 6 5 6-5 3 8" fill="none" stroke="#f1d47a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="40" text-anchor="middle" fill="#f7f8f2" font-family="Arial,sans-serif" font-size="17" font-weight="900">BK</text><circle cx="48" cy="15" r="4" fill="#c6f36b"/></svg></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a>
 <nav class="desktop-nav" aria-label="Main navigation"><a class="nav-link active" href="#mainContent">Scores</a><a class="nav-link" href="#mainContent" data-filter-link="upcoming">Fixtures</a><a class="nav-link" href="#competitionSection">Tables</a><a class="nav-link" href="#playersSection">Players</a></nav>
-<div class="top-actions"><span class="live-indicator"><i></i><span id="liveCount">FOOTBALL</span></span><span id="updatedAt" class="updated-at">Connecting…</span><button class="icon-button" id="installBtn" aria-label="Install app" hidden>↓</button><button class="menu-button" id="menuBtn" aria-label="Open menu">☰</button></div></header>
+<div class="top-actions"><span class="live-indicator"><i></i><span id="liveCount">FOOTBALL</span></span><span id="updatedAt" class="updated-at">Connecting…</span><button class="icon-button" id="installBtn" aria-label="Install BravoKurt Football" title="Install BravoKurt Football" hidden><span aria-hidden="true">↓</span><span class="install-label">Install</span></button><button class="menu-button" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">☰</button></div></header>
 <main>
 <section class="hero hero-compact"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> BRAVOKURT FOOTBALL</p><h1>Football.<br><em>In full.</em></h1><p class="hero-sub">Live scores, match results and fixtures — clearly organised, with real match information.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="ball">BK</div><div class="art-label">THE GAME, IN FULL</div></div></section>
 <section class="ticker"><span class="ticker-label">MATCH CENTRE</span><div class="ticker-track"><span>LIVE SCORES</span><b>✳</b><span>FIXTURES</span><b>✳</b><span>RESULTS</span><b>✳</b><span>COMPETITIONS</span></div></section>
@@ -34,5 +55,5 @@
 <section class="content-section secondary" id="playersSection"><div class="section-heading"><div><p class="eyebrow">THE FINISHERS</p><h2>Top scorers</h2></div><span class="subtle">PLAYER LEADERS</span></div><div class="competition-tabs" id="scorerTabs"><button class="filter active" data-scorer="premier-league">Premier League</button><button class="filter" data-scorer="la-liga">La Liga</button><button class="filter" data-scorer="serie-a">Serie A</button><button class="filter" data-scorer="uefa-champions-league">Champions League</button></div><div id="scorersPanel" class="standings-panel"><p class="detail-muted">Loading published player scoring leaders…</p></div></section>
 </main>
 <div class="match-modal" id="matchModal" hidden><section class="match-dialog" role="dialog" aria-modal="true" aria-labelledby="matchDialogTitle"><div class="modal-head"><h2 id="matchDialogTitle">Match centre</h2><button id="closeMatch" class="modal-close" aria-label="Close match details">×</button></div><div id="matchDetail"></div></section></div>
-<footer><a class="brand footer-brand" href="/"><span class="brand-mark">BK<span>•</span></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a><p>Made for the love of football.</p><span>© <span id="year"></span> BRAVOKURT FOOTBALL</span></footer>
+<footer><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M12 23 32 7l20 16-4 29H16z" fill="#c6f36b"/><path d="M17 25 32 13l15 12-3 22H20z" fill="#0b1713"/><path d="m23 18 3-8 6 5 6-5 3 8" fill="none" stroke="#f1d47a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="40" text-anchor="middle" fill="#f7f8f2" font-family="Arial,sans-serif" font-size="17" font-weight="900">BK</text><circle cx="48" cy="15" r="4" fill="#c6f36b"/></svg></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a><p>Made for the love of football.</p><span>© <span id="year"></span> BRAVOKURT FOOTBALL</span></footer>
 </div><script type="module" src="/src/main.js"></script></body></html>
