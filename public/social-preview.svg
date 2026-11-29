@@ -1,53 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-<title id="title">BravoKurt Football — Every Match. In Full.</title>
-<desc id="desc">Live football scores, fixtures, results and match details from BravoKurt.</desc>
+<title id="title">BravoKurt Football — Live Scores, Fixtures and Results</title>
+<desc id="desc">The official BravoKurt crowned football BK app icon with live football scores, fixtures, results and match details.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102b4b"/><stop offset=".55" stop-color="#071321"/><stop offset="1" stop-color="#030812"/></linearGradient>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102b4b"/><stop offset=".55" stop-color="#071321"/><stop offset="1" stop-color="#030812"/></linearGradient>
   <radialGradient id="glow"><stop stop-color="#1d6d63" stop-opacity=".55"/><stop offset="1" stop-color="#1d6d63" stop-opacity="0"/></radialGradient>
   <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0ff9a"/><stop offset="1" stop-color="#83d63c"/></linearGradient>
-  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset="1" stop-color="#c18a27"/></linearGradient>
 </defs>
-<rect width="1200" height="630" fill="url(#bg)"/>
-<circle cx="990" cy="240" r="440" fill="url(#glow)"/>
-<path d="M0 495Q280 425 600 492T1200 470V630H0Z" fill="#0b281e" opacity=".85"/>
-<path d="M0 526Q300 462 600 520T1200 500" fill="none" stroke="#7bcf43" stroke-opacity=".3" stroke-width="2"/>
-<svg x="115" y="120" width="250" height="250" viewBox="0 0 512 512"><defs>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5b7"/><stop offset=".35" stop-color="#f6c94e"/><stop offset=".72" stop-color="#bd7c16"/><stop offset="1" stop-color="#ffe88a"/></linearGradient>
- <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#b8c0c8"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>
- <linearGradient id="black" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11151b"/><stop offset="1" stop-color="#020306"/></linearGradient>
- <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#d7dce1"/><stop offset="1" stop-color="#858d97"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+<rect width="1200" height="630" fill="url(#background)"/>
+<circle cx="980" cy="245" r="450" fill="url(#glow)"/>
+<path d="M0 515Q300 440 600 510T1200 490V630H0Z" fill="#0b281e" opacity=".85"/>
+<path d="M0 545Q300 480 600 540T1200 520" fill="none" stroke="#7bcf43" stroke-opacity=".3" stroke-width="2"/>
+<svg x="115" y="110" width="370" height="370" viewBox="0 0 512 512">
+
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4b2"/><stop offset=".38" stop-color="#f5cb59"/><stop offset=".72" stop-color="#b87818"/><stop offset="1" stop-color="#ffe99a"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#cbd0d5"/><stop offset="1" stop-color="#737d89"/></linearGradient>
+ <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38414d"/><stop offset="1" stop-color="#080b12"/></linearGradient>
 </defs>
-<rect x="8" y="8" width="496" height="496" rx="104" fill="#02040a"/>
-<rect x="12" y="12" width="488" height="488" rx="100" fill="url(#black)" stroke="#f5f7fa" stroke-width="9"/>
-<path d="M92 196 76 148 129 158 158 96 207 127 256 42 305 127 354 96 383 158 436 148 420 196 388 226 124 226Z" fill="url(#gold)" stroke="#9b6716" stroke-width="7" stroke-linejoin="round"/>
-<path d="m88 151 42 10 30-54 48 36 48-83 48 83 48-36 30 54 42-10-37 53H125Z" fill="url(#gold)"/>
-<g fill="#fff2b0" stroke="#9a6718" stroke-width="4"><circle cx="88" cy="145" r="13"/><circle cx="160" cy="104" r="13"/><circle cx="256" cy="49" r="14"/><circle cx="352" cy="104" r="13"/><circle cx="424" cy="145" r="13"/></g>
-<path d="M70 198 256 145 442 198 417 359 256 457 95 359Z" fill="#090b10" stroke="url(#gold)" stroke-width="13" stroke-linejoin="round"/>
-<path d="M93 214 256 168 419 214 397 348 256 431 115 348Z" fill="none" stroke="#b77a1d" stroke-width="5"/>
-<g transform="translate(0,-4)">
- <circle cx="256" cy="238" r="116" fill="#080a0e" opacity=".55" filter="url(#shadow)"/>
- <circle cx="256" cy="230" r="112" fill="url(#silver)" stroke="#151a20" stroke-width="9"/>
- <path d="m256 141 38 28-14 44h-48l-14-44Z" fill="#101318" stroke="#4e555d" stroke-width="5"/>
- <path d="m218 169-48 4-23 44 27 38 48-10 18-32Z" fill="#171b20" stroke="#555d66" stroke-width="5"/>
- <path d="m294 169 48 4 23 44-27 38-48-10-18-32Z" fill="#171b20" stroke="#555d66" stroke-width="5"/>
- <path d="m170 255-30 38 19 47 47 10 31-36-15-39Z" fill="#171b20" stroke="#555d66" stroke-width="5"/>
- <path d="m342 255 30 38-19 47-47 10-31-36 15-39Z" fill="#171b20" stroke="#555d66" stroke-width="5"/>
- <path d="m256 284 48 11 17 47-36 34h-58l-36-34 17-47Z" fill="#171b20" stroke="#555d66" stroke-width="5"/>
-</g>
-<path d="M72 342c63-78 135-103 209-101 62 2 111 19 162 7-43 31-87 47-141 46-59-1-110 18-160 64l-37 34Z" fill="url(#ribbon)" stroke="#05070a" stroke-width="8" stroke-linejoin="round"/>
-<path d="M74 348c78-69 133-83 204-81" fill="none" stroke="#fff" stroke-width="5" opacity=".85"/>
-<text x="257" y="390" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="126" font-weight="1000" font-style="italic" letter-spacing="-13" fill="#fff" stroke="#08090c" stroke-width="10" paint-order="stroke">B</text>
-<text x="342" y="391" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="126" font-weight="1000" font-style="italic" letter-spacing="-13" fill="#f6c62f" stroke="#08090c" stroke-width="10" paint-order="stroke">K</text>
+<rect x="9" y="9" width="494" height="494" rx="104" fill="#03050a" stroke="#f5f6f8" stroke-width="10"/>
+<path d="M84 180 75 129 128 144 160 89 205 118 256 38 307 118 352 89 384 144 437 129 428 180 390 210H122Z" fill="url(#gold)" stroke="#8f5c12" stroke-width="7" stroke-linejoin="round"/>
+<g fill="#fff0b2" stroke="#a76f18" stroke-width="5"><circle cx="80" cy="125" r="13"/><circle cx="159" cy="91" r="13"/><circle cx="256" cy="43" r="14"/><circle cx="353" cy="91" r="13"/><circle cx="432" cy="125" r="13"/></g>
+<path d="M66 190 256 146 446 190 415 365 256 468 97 365Z" fill="#05070d" stroke="url(#gold)" stroke-width="13" stroke-linejoin="round"/>
+<path d="M91 204 256 166 421 204 395 350 256 440 117 350Z" fill="none" stroke="#a97820" stroke-width="5"/>
+<circle cx="256" cy="235" r="111" fill="url(#ball)" stroke="#aeb8c5" stroke-width="9"/>
+<path d="m256 148 38 27-14 43h-48l-14-43Z" fill="#111722" stroke="#7f8a99" stroke-width="5"/>
+<path d="m218 175-48 5-22 42 28 38 48-10 18-32Z" fill="#121a26" stroke="#7f8a99" stroke-width="5"/>
+<path d="m294 175 48 5 22 42-28 38-48-10-18-32Z" fill="#121a26" stroke="#7f8a99" stroke-width="5"/>
+<path d="m176 260-27 39 19 43 46 10 30-35-14-40Z" fill="#121a26" stroke="#7f8a99" stroke-width="5"/>
+<path d="m336 260 27 39-19 43-46 10-30-35 14-40Z" fill="#121a26" stroke="#7f8a99" stroke-width="5"/>
+<path d="m256 292 47 10 18 45-36 34h-58l-36-34 18-45Z" fill="#121a26" stroke="#7f8a99" stroke-width="5"/>
+<path d="M77 350c72-83 141-113 221-105 48 5 91 22 139 7-42 32-87 51-145 49-70-2-119 19-171 67l-30 26Z" fill="url(#silver)" stroke="#05070b" stroke-width="9" stroke-linejoin="round"/>
+<path d="M90 352c62-62 126-89 194-94" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/>
+<text x="246" y="407" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="125" font-weight="900" font-style="italic" fill="#fff" stroke="#05070b" stroke-width="9" paint-order="stroke">B</text>
+<text x="334" y="407" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="125" font-weight="900" font-style="italic" fill="#f2c447" stroke="#05070b" stroke-width="9" paint-order="stroke">K</text>
+
 </svg>
-<g font-family="Arial,sans-serif">
-  <text x="425" y="205" fill="#f5f8f5" font-size="76" font-weight="800" letter-spacing="-3">Bravo<tspan fill="#a8ed55">Kurt</tspan></text>
-  <text x="430" y="260" fill="#c9d8e4" font-size="25" font-weight="700" letter-spacing="10">FOOTBALL</text>
-  <rect x="430" y="296" width="76" height="5" rx="2.5" fill="#a8ed55"/>
-  <text x="430" y="372" fill="#f7faf7" font-size="44" font-weight="800">Live scores.</text>
-  <text x="430" y="426" fill="#a8ed55" font-size="44" font-weight="800">In one place.</text>
-  <text x="430" y="482" fill="#b6c5d0" font-size="23">Live scores  •  Fixtures  •  Results  •  Match details</text>
-  <text x="430" y="555" fill="#8298a8" font-size="17" letter-spacing="3">BRAVOKURT-FOOTBALL.ONRENDER.COM</text>
+<g font-family="Arial,Helvetica,sans-serif">
+  <text x="545" y="230" fill="#f5f8f5" font-size="82" font-weight="800" letter-spacing="-3">Bravo<tspan fill="#a8ed55">Kurt</tspan></text>
+  <text x="552" y="290" fill="#c9d8e4" font-size="26" font-weight="700" letter-spacing="11">FOOTBALL</text>
+  <rect x="552" y="330" width="82" height="5" rx="2.5" fill="url(#lime)"/>
+  <text x="552" y="410" fill="#f7faf7" font-size="44" font-weight="800">Live scores. Fixtures.</text>
+  <text x="552" y="466" fill="#a8ed55" font-size="44" font-weight="800">Results. Match details.</text>
+  <text x="552" y="530" fill="#b6c5d0" font-size="23">Your football companion — all in one place.</text>
 </g>
-<circle cx="1080" cy="92" r="8" fill="#a8ed55"/><circle cx="1110" cy="92" r="4" fill="#d8a944"/>
 </svg>
