@@ -41,6 +41,8 @@ GitHub Actions runs the regression tests, browser tests and production build on 
 - [OpenLigaDB](https://www.openligadb.de/) is used only as an archive fallback when the live providers return nothing.
 - Highlights come only from the public RSS feeds of official league and broadcaster YouTube channels (Premier League, LALIGA, Serie A, Bundesliga, UEFA, FIFA, CBS Sports Golazo, ESPN FC, Sky Sports Football, NBC Sports, beIN SPORTS USA, DAZN Football) and play in YouTube's own embedded player (`youtube-nocookie.com`). No streams or re-uploads are used. Videos whose owners block embedding in a country show YouTube's own message, with an "Open on YouTube" link.
 
+Team and league logos are shown as small WebP copies through the free [wsrv.nl](https://wsrv.nl/) image proxy (some provider logos are 1–2 MB PNGs); if the proxy fails the original logo loads instead.
+
 No paid API keys are used. Coverage of lineups, statistics and highlights depends on what the providers publish; when something is missing the app says so instead of guessing.
 
 ## Preview and deployment

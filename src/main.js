@@ -129,9 +129,23 @@ function visibleMatches(){
  if(q)list=list.filter(m=>[m._home,m._away,m._league,m._country].some(v=>String(v||'').toLowerCase().includes(q)));
  return list;
 }
+// Team and league logos from the providers can be multi-megabyte PNGs; serve small WebP copies
+// through the free wsrv.nl image proxy, falling back to the original file if the proxy fails.
+function smallImg(src,px){
+ const u=String(src||'');
+ if(!/^https?:\/\//.test(u)||/^https?:\/\/(wsrv\.nl|images\.weserv\.nl)/.test(u))return u;
+ return 'https://wsrv.nl/?url='+encodeURIComponent(u.replace(/^https?:\/\//,''))+'&w='+px+'&h='+px+'&fit=contain&output=webp&n=-1';
+}
+window.bkImgErr=function(img){
+ const orig=img.getAttribute('data-orig');
+ if(orig&&img.src!==orig){img.removeAttribute('data-orig');img.src=orig;return}
+ const fb=img.getAttribute('data-fb');
+ if(fb!==null){const sp=document.createElement('span');sp.className=img.className+' crest-fallback';sp.textContent=fb;img.replaceWith(sp)}else img.style.visibility='hidden';
+};
+const imgAttrs=(src,px)=>'src="'+esc(smallImg(src,px))+'" data-orig="'+esc(src)+'" onerror="bkImgErr(this)"';
 function logo(src,name,cls='crest'){
  const initials=esc(String(name||'?').replace(/[^A-Za-z0-9 ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?');
- return src?'<img class="'+cls+'" src="'+esc(src)+'" alt="" width="18" height="18" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\''+cls+' crest-fallback\',textContent:\''+initials+'\'}))">':'<span class="'+cls+' crest-fallback">'+initials+'</span>';
+ return src?'<img class="'+cls+'" '+imgAttrs(src,/big/.test(cls)?96:40)+' data-fb="'+initials+'" alt="" width="18" height="18" loading="lazy" decoding="async">':'<span class="'+cls+' crest-fallback">'+initials+'</span>';
 }
 function rowHTML(m){
  const st=statusInfo(m),fk=favKey(m),fav=favMatches.has(fk);
@@ -172,8 +186,8 @@ function renderList(){
  const groups=groupMatches(list);
  $('#matchList').innerHTML=groups.map(g=>{
   const lf=favLeagues.has(g.key);
-  const flag=g.countryLogo?'<img class="flag" src="'+esc(g.countryLogo)+'" alt="" width="18" height="18" loading="lazy" decoding="async">':'<span class="flag emoji">'+flagEmoji(g.country)+'</span>';
-  return '<section class="league"><header class="lg-head">'+flag+'<span class="lg-name"><small>'+esc(String(g.country||'World').toUpperCase())+'</small><b>'+esc(g.league)+'</b></span>'+(g.leagueLogo?'<img class="lg-logo" src="'+esc(g.leagueLogo)+'" alt="" width="20" height="20" loading="lazy" decoding="async">':'')+'<button type="button" class="star'+(lf?' on':'')+'" data-league="'+esc(g.key)+'" aria-pressed="'+lf+'" aria-label="'+(lf?'Unpin':'Pin')+' '+esc(g.league)+'">★</button></header>'+g.matches.map(rowHTML).join('')+'</section>';
+  const flag=g.countryLogo?'<img class="flag" '+imgAttrs(g.countryLogo,40)+' alt="" width="18" height="18" loading="lazy" decoding="async">':'<span class="flag emoji">'+flagEmoji(g.country)+'</span>';
+  return '<section class="league"><header class="lg-head">'+flag+'<span class="lg-name"><small>'+esc(String(g.country||'World').toUpperCase())+'</small><b>'+esc(g.league)+'</b></span>'+(g.leagueLogo?'<img class="lg-logo" '+imgAttrs(g.leagueLogo,40)+' alt="" width="20" height="20" loading="lazy" decoding="async">':'')+'<button type="button" class="star'+(lf?' on':'')+'" data-league="'+esc(g.key)+'" aria-pressed="'+lf+'" aria-label="'+(lf?'Unpin':'Pin')+' '+esc(g.league)+'">★</button></header>'+g.matches.map(rowHTML).join('')+'</section>';
  }).join('');
 }
 function renderUpdated(){
@@ -248,7 +262,7 @@ function scoreboardHTML(m,d){
  const st=statusInfo(m);
  const hasScore=m._hs!==undefined&&m._hs!==null&&m._as!==undefined&&m._as!==null&&!m._postponed;
  const goals=side=>arr(d?.events).filter(e=>(e.kind==='goal'||e.kind==='own-goal')&&e.side===side).map(e=>'<li>'+esc(e.player||'Goal')+' '+esc(e.minute)+'′'+(e.kind==='own-goal'?' (OG)':'')+'</li>').join('');
- return '<div class="sb"><div class="sb-league">'+(m._countryLogo?'<img src="'+esc(m._countryLogo)+'" alt="" width="16" height="16">':'<span>'+flagEmoji(m._country)+'</span>')+esc(String(m._country||'').toUpperCase())+' · '+esc(m._league)+'</div>'+
+ return '<div class="sb"><div class="sb-league">'+(m._countryLogo?'<img '+imgAttrs(m._countryLogo,32)+' alt="" width="16" height="16">':'<span>'+flagEmoji(m._country)+'</span>')+esc(String(m._country||'').toUpperCase())+' · '+esc(m._league)+'</div>'+
   '<div class="sb-main"><div class="sb-team">'+logo(m._homeLogo,m._home,'crest big')+'<b>'+esc(m._home)+'</b></div><div class="sb-score"><strong>'+(hasScore?esc(m._hs)+'<span>–</span>'+esc(m._as):'<span class="vs">'+esc(st.cls==='pre'?hhmm(m._date):'vs')+'</span>')+'</strong><em class="st '+st.cls+'">'+(st.pulse?esc(st.text.replace('′',''))+'<i class="tick">′</i>':esc(st.cls==='pre'?fmt(m._date,{weekday:'short',day:'numeric',month:'short'}):st.text))+'</em>'+(d?.ht?'<small>HT '+esc(d.ht)+'</small>':'')+'</div><div class="sb-team">'+logo(m._awayLogo,m._away,'crest big')+'<b>'+esc(m._away)+'</b></div></div>'+
   ((goals('home')||goals('away'))?'<div class="sb-goals"><ul>'+goals('home')+'</ul><span>⚽</span><ul class="r">'+goals('away')+'</ul></div>':'')+'</div>';
 }
@@ -375,7 +389,7 @@ async function renderHighlights(){
 // ---------- tables view ----------
 const ESPN_LEAGUES={'premier-league':'eng.1','la-liga':'esp.1','serie-a':'ita.1','bundesliga':'ger.1','ligue-1':'fra.1','uefa-champions-league':'uefa.champions','npfl':'nga.1','saudi-pro-league':'ksa.1'};
 function standingsTable(rows,mark=()=>false){
- return '<div class="table-scroll"><table class="league-table"><thead><tr><th>#</th><th class="club">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>'+rows.map((r,i)=>{const name=first(r.team?.name,r.team_name,r.name,'Team');return '<tr class="'+(mark(name)?'mark':'')+'"><td>'+esc(first(r.position,r.rank,i+1))+'</td><td class="club">'+(r.team?.logo?'<img src="'+esc(r.team.logo)+'" alt="" width="18" height="18" loading="lazy" decoding="async">':'')+esc(name)+'</td><td>'+esc(first(r.played,'—'))+'</td><td>'+esc(first(r.won,'—'))+'</td><td>'+esc(first(r.drawn,'—'))+'</td><td>'+esc(first(r.lost,'—'))+'</td><td>'+esc(first(r.goal_difference,'—'))+'</td><td><b>'+esc(first(r.points,'—'))+'</b></td></tr>'}).join('')+'</tbody></table></div>';
+ return '<div class="table-scroll"><table class="league-table"><thead><tr><th>#</th><th class="club">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>'+rows.map((r,i)=>{const name=first(r.team?.name,r.team_name,r.name,'Team');return '<tr class="'+(mark(name)?'mark':'')+'"><td>'+esc(first(r.position,r.rank,i+1))+'</td><td class="club">'+(r.team?.logo?'<img '+imgAttrs(r.team.logo,40)+' alt="" width="18" height="18" loading="lazy" decoding="async">':'')+esc(name)+'</td><td>'+esc(first(r.played,'—'))+'</td><td>'+esc(first(r.won,'—'))+'</td><td>'+esc(first(r.drawn,'—'))+'</td><td>'+esc(first(r.lost,'—'))+'</td><td>'+esc(first(r.goal_difference,'—'))+'</td><td><b>'+esc(first(r.points,'—'))+'</b></td></tr>'}).join('')+'</tbody></table></div>';
 }
 async function loadStandings(slug){
  const panel=$('#standingsPanel');panel.innerHTML='<div class="sk-row"></div>'.repeat(6);
