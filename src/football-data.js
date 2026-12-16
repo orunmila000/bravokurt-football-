@@ -148,7 +148,7 @@ export function competitionRank(league,country,popular){
 // Keep only the fields the UI needs, so the day cache stays small (localStorage is ~5 MB on iPhone).
 export function compactMatch(m){
  const out={};
- for(const k of ['_source','_home','_away','_homeLogo','_awayLogo','_league','_leagueLogo','_country','_countryLogo','_date','_rawStatus','_live','_halfTime','_finished','_postponed','_delayed','_popular','_hs','_as','_slug','_minute','_id','_espnId','_venue'])if(m[k]!==undefined&&m[k]!==null&&m[k]!=='')out[k]=m[k];
+ for(const k of ['_source','_home','_away','_homeLogo','_awayLogo','_league','_leagueLogo','_country','_countryLogo','_date','_rawStatus','_live','_halfTime','_finished','_postponed','_delayed','_popular','_hs','_as','_slug','_minute','_minuteAt','_id','_espnId','_venue'])if(m[k]!==undefined&&m[k]!==null&&m[k]!=='')out[k]=m[k];
  return out;
 }
 
