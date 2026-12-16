@@ -27,7 +27,8 @@ async function mockFeeds(page, { sportDown=false } = {}) {
       fixture(101,'Bravo City','United Athletic',nowIso,'1H',1,0,{minute:42}),
       fixture(102,'Harbour FC','Riverside FC',earlierIso,'finished',2,1)
     ]],
-    [yesterday,[fixture(103,'Yesterday Town','Old Bridge',yesterday+'T15:00:00Z','finished',3,2)]]
+    [yesterday,[fixture(103,'Yesterday Town','Old Bridge',yesterday+'T15:00:00Z','finished',3,2),
+      fixture(104,'Lagos Queens Women','Delta Queens Women',yesterday+'T15:00:00Z','finished',2,0,{competition:"Nigeria Women's Football League",country:'Nigeria',home_slug:'lagos-queens-women',away_slug:'delta-queens-women',competition_slug:'nigeria-womens-football-league'})]]
   ]);
   await page.route('https://sportscore.com/**', async route => {
     if (sportDown) return route.fulfill({ status: 503, body: 'down' });
@@ -37,6 +38,23 @@ async function mockFeeds(page, { sportDown=false } = {}) {
       const all = [...fixtures.values()].flat().filter(f => (f.kickoff||'').slice(0,10) === day);
       return route.fulfill({ json: { matches: all } });
     }
+    if (url.pathname === '/api/widget/team/') {
+      const slug = url.searchParams.get('slug');
+      const row = (time, home, away, hs, as) => ({ time, home, away, home_score: String(hs), away_score: String(as), status: 'finished', competition: "Nigeria Women's Football League" });
+      const matches = slug === 'lagos-queens-women'
+        ? [row('2026-06-10T15:00:00Z','Lagos Queens Women','Sunshine Queens Women',3,1), row('2026-05-01T15:00:00Z','Delta Queens Women','Lagos Queens Women',0,1), row('2026-04-01T15:00:00Z','Edo Queens Women','Lagos Queens Women',2,0)]
+        : slug === 'delta-queens-women'
+        ? [row('2026-06-12T15:00:00Z','Delta Queens Women','Abia Angels Women',1,1), row('2026-05-01T15:00:00Z','Delta Queens Women','Lagos Queens Women',0,1)]
+        : [];
+      return route.fulfill({ json: { team: { slug }, squad: [], count: matches.length, matches } });
+    }
+    if (url.pathname === '/api/widget/standings/') {
+      return route.fulfill({ json: { tables: [{ group: '2020/2021', rows: [{ pos: 1, team: 'Old Champions', p: 1, w: 1, d: 0, l: 0, gd: 3, pts: 3 }] }] } });
+    }
+    if (url.pathname === '/api/widget/match/' && url.searchParams.get('slug') === 'match-104') {
+      return route.fulfill({ json: { match: { id:104, home:'Lagos Queens Women', away:'Delta Queens Women', home_ht_score:1, away_ht_score:0,
+        incidents:[{ time:16, type:'Goal', side:'home', player:'' }, { time:89, type:'Goal', side:'home', player:'' }], stats:[{ label:'Ball Possession', home:59, away:41, suffix:'%' }] } } });
+    }
     if (url.pathname === '/api/widget/match/') {
       return route.fulfill({ json: { match: {
         id:102, slug:'match-102', home:'Harbour FC', away:'Riverside FC', home_ht_score:1, away_ht_score:0,
@@ -45,6 +63,12 @@ async function mockFeeds(page, { sportDown=false } = {}) {
       } } });
     }
     return route.fulfill({ status: 404, json: {} });
+  });
+  await page.route('https://thenwfl.com/**', route => {
+    const url = new URL(route.request().url());
+    const post = { id: 1, date: yesterday+'T09:00:00', link: 'https://thenwfl.com/preview/', title: { rendered: 'NWFL Premiership MD2 Previews' },
+      content: { rendered: '<p>LAGOS QUEENS VS DELTA QUEENS</p><p>Lagos Queens welcome Delta Queens in one of the big games of Matchday Two this weekend.</p><p>Other news about Bayelsa Queens and Edo Queens.</p>' } };
+    return route.fulfill({ json: url.searchParams.get('_fields')?.includes('content') ? [post] : [post] });
   });
   await page.route('https://site.api.espn.com/**', async route => {
     const url = new URL(route.request().url());
@@ -171,7 +195,7 @@ test('day strip opens yesterday and cached day shows instantly on return', async
   await page.goto('/');
   await expect(page.locator('.row')).toHaveCount(2);
   await page.locator('.day[data-date="'+yesterday+'"]').click();
-  await expect(page.locator('.row')).toContainText('Yesterday Town');
+  await expect(page.locator('.row', { hasText: 'Yesterday Town' })).toHaveCount(1);
   const stored = await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('bk3:day:')).length);
   expect(stored).toBeGreaterThan(0);
 });
@@ -280,4 +304,43 @@ test('footer shows only the company credit, AdSense and SEO tags stay', async ({
   await expect(page.locator('meta[name="google-adsense-account"]')).toHaveAttribute('content', 'ca-pub-6970537642038965');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /onrender\.com/);
   await expect(page.locator('h1')).toHaveCount(1);
+});
+
+test('Live tab shows only live games and the Finished chip shows only finished ones', async ({ page }) => {
+  await mockFeeds(page);
+  await page.goto('/');
+  await expect(page.locator('.row')).toHaveCount(2);
+  await page.locator('[data-tab="live"]').click();
+  await expect(page.locator('#listTitle')).toHaveText('Live matches');
+  await expect(page.locator('.row')).toHaveCount(1);
+  await expect(page.locator('.row')).toContainText('Bravo City');
+  await page.locator('[data-filter="finished"]').click();
+  await expect(page.locator('#listTitle')).toHaveText('Finished matches');
+  await expect(page.locator('.tab.active')).toHaveText('Scores');
+  await expect(page.locator('.row')).toHaveCount(1);
+  await expect(page.locator('.row')).toContainText('Harbour FC');
+  await expect(page.locator('.row.is-live')).toHaveCount(0);
+  await expect(page.locator('#matchSummary')).toContainText('1 finished match');
+  await page.locator('[data-filter="upcoming"]').click();
+  await expect(page.locator('#listTitle')).toHaveText('Upcoming matches');
+  await expect(page.locator('.empty')).toContainText('No more matches');
+});
+
+test('small league: last matches, derived head-to-head and the official NWFL preview instead of empty boxes', async ({ page }) => {
+  await mockFeeds(page);
+  await page.goto('/');
+  await page.locator('.day[data-date="'+yesterday+'"]').click();
+  await page.locator('.row-link', { hasText: 'Lagos Queens Women' }).click();
+  await expect(page.locator('.report')).toContainText('Lagos Queens Women beat Delta Queens Women 2–0');
+  await expect(page.locator('.report')).toContainText('16th and 89th minutes');
+  await expect(page.locator('.report .art')).toContainText('Lagos Queens welcome Delta Queens');
+  await expect(page.locator('[data-mctab="table"]')).toHaveCount(0);
+  await expect(page.locator('[data-mctab="players"]')).toHaveCount(0);
+  await page.locator('[data-mctab="h2h"]').click();
+  await expect(page.locator('.h2h-sec').first()).toContainText('Last matches: Lagos Queens Women');
+  await expect(page.locator('.h2h-sec').first().locator('.wdl').first()).toHaveText('W');
+  await expect(page.locator('.h2h-sec').nth(2)).toContainText('Head-to-head matches');
+  await expect(page.locator('.h2h-sec').nth(2).locator('li')).toHaveCount(1);
+  await page.locator('[data-h2hv="away"]').click();
+  await expect(page.locator('.h2h-sec').first()).toContainText('Last matches: Delta Queens Women (away)');
 });

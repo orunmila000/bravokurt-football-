@@ -176,7 +176,7 @@ export function s365GameToDetail(json){
   if(!list.length)return null;
   const toP=lm=>{const m=members.get(lm.id)||{};const ev=perPlayer.get(lm.id)||{};const s=lm.stats;
    const passes=String(statVal(s,'Passes Completed')||'').match(/(\d+)\/(\d+)/);
-   return {id:lm.id,name:m.name,short:m.shortName,number:m.jerseyNumber,pos:lm.position?.name||lm.formation?.shortName,photo:m.athleteId?s365PlayerImage(m.athleteId,m.imageVersion):undefined,
+   return {id:lm.id,aid:m.athleteId,name:m.name,short:m.shortName,number:m.jerseyNumber,pos:lm.position?.name||lm.formation?.shortName,photo:m.athleteId?s365PlayerImage(m.athleteId,m.imageVersion):undefined,
     rating:num(lm.ranking),min:num(statVal(s,'Minutes')),goals:ev.goals||num(statVal(s,'Goals'))||0,assists:ev.assists||num(statVal(s,'Assists'))||0,yellow:ev.yellow||0,red:ev.red||0,
     subIn:ev.subIn,subOut:ev.subOut,shots:num(statVal(s,'Total Shots')),xg:num(statVal(s,'Expected Goals')),xa:num(statVal(s,'Expected Assists')),
     passes:passes?Number(passes[2]):null,passesOk:passes?Number(passes[1]):null,touches:num(statVal(s,'Touches')),saves:num(statVal(s,'Goalkeeper Saves')),
@@ -190,14 +190,15 @@ export function s365GameToDetail(json){
    lines=[...by.keys()].sort((a,b)=>a-b).map(k=>by.get(k).sort((a,b)=>(a._side??50)-(b._side??50)));
   }
   for(const p of [...xi,...subs])if(p.rating!==null||p.min)playerStats.push({side,...p});
-  return {formation:lu.formation||null,coach:coachM?members.get(coachM.id)?.name||null:null,xi,subs,lines,confirmed:lu.status!==2};
+  return {formation:lu.formation||null,coach:coachM?members.get(coachM.id)?.name||null:null,xi,subs,lines,confirmed:!(lu.status===2||/not|predict|probable|expected/i.test(String(lu.status??''))||/not|predict|probable|expected/i.test(String(g.lineupsStatusText??'')))};
  };
  const home=team(g.homeCompetitor,'home'),away=team(g.awayCompetitor,'away');
  const htStage=arr(g.stages).find(s=>s.id===7&&s.isEnded);
  return {source:'365Scores',events,lineups:(home||away)?{home,away}:null,playerStats,
-  venue:g.venue?.name,attendance:g.venue?.attendance||undefined,referee:arr(g.officials).map(o=>o.name).filter(Boolean)[0],
+  venue:g.venue?.name,capacity:g.venue?.capacity||undefined,attendance:g.attendance||g.venue?.attendance||undefined,
+  stage:g.stageName||(String(g.competitionDisplayName||'').includes(' - ')?String(g.competitionDisplayName).split(' - ').pop():undefined),referee:arr(g.officials).map(o=>o.name).filter(Boolean)[0],
   ht:htStage?htStage.homeCompetitorScore+' – '+htStage.awayCompetitorScore:undefined,
-  ids:{competition:g.competitionId,home:homeId,away:awayId},hasStandings:!!g.hasStandings,
+  ids:{competition:g.competitionId,home:homeId,away:awayId,stage:g.stageNum},hasStandings:!!g.hasStandings,
   logos:{home:homeId?s365TeamImage(homeId,g.homeCompetitor?.imageVersion):undefined,away:awayId?s365TeamImage(awayId,g.awayCompetitor?.imageVersion):undefined}};
 }
 const S365_GROUP={null:'Top stats',undefined:'Top stats','':'Top stats',Shots:'Shots',Passes:'Passes',Defense:'Defence',Duels:'Duels',Discipline:'Discipline',Attack:'Attack'};
@@ -260,7 +261,7 @@ export function mergeDetails(list){
   h2h:pickSrc(d=>d.h2h)||[],
   form:pickSrc(d=>d.form)||[],
   table:pickSrc(d=>d.table&&arr(d.table.rows).length?d.table:undefined)||null,
-  venue:pick(d=>d.venue),referee:pick(d=>d.referee),attendance:pick(d=>d.attendance),ht:pick(d=>d.ht),
+  venue:pick(d=>d.venue),capacity:pick(d=>d.capacity),stage:pick(d=>d.stage),ids:pick(d=>d.ids),referee:pick(d=>d.referee),attendance:pick(d=>d.attendance),ht:pick(d=>d.ht),
   logos:pick(d=>d.logos),teamIds:pick(d=>d.teamIds)
  };
 }

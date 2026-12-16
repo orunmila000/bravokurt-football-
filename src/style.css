@@ -245,3 +245,44 @@ main{flex:1;padding:12px 12px 24px}
 .pp-img,.b-img,.pl-img{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='15' r='7' fill='%23a9b4c2'/%3E%3Cpath d='M6 38c1-8 7-12 14-12s13 4 14 12z' fill='%23a9b4c2'/%3E%3C/svg%3E");background-size:cover;background-position:center}
 .crest-fallback.pp-img,.crest-fallback.b-img,.crest-fallback.pl-img{background-image:none}
 
+
+/* ---- round 4: h2h last matches, lineup views, report, cup ---- */
+.h2h-list li.hrow{grid-template-columns:62px 1fr 22px 24px}
+.h2h-list li.hrow .h-teams span,.cup-list .h-teams span{display:flex;align-items:center;gap:6px}
+.h-teams i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-teams .crest{width:15px;height:15px}
+.wdl{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--s3);color:var(--mut)}
+.wdl.w{background:#2fb36b;color:#04140a}.wdl.d{background:#7d8796;color:#0b0f14}.wdl.l{background:#e2485a;color:#fff}
+.more-btn{display:block;width:100%;margin-top:8px;padding:9px;border-radius:10px;background:var(--s2);color:var(--acc);font-weight:700;font-size:12.5px;text-align:center}
+.form-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.form-row:first-of-type{border-top:0}
+.form-row b{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.form-row .form{margin:0}
+.report p{margin:0 0 8px;font-size:13.5px;line-height:1.55;color:#d6dde6}
+.report .art{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.report .art small{display:block;color:var(--acc);font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;margin-bottom:3px}
+.report .art b{display:block;font-size:13.5px;margin-bottom:6px}
+.report .art a{font-size:12.5px;color:var(--acc);font-weight:600}
+.news{list-style:none;margin:0;padding:0}.news li{border-top:1px solid var(--line)}.news li:first-child{border-top:0}
+.news a{display:block;padding:8px 0;font-size:13px;color:var(--tx)}.news small{display:block;color:var(--mut);font-size:11px}
+.lu-teaser{display:flex;justify-content:space-between;gap:10px;font-size:13px}.lu-teaser b{color:var(--acc)}
+.lu-list h3{display:flex;align-items:center;gap:8px}.lu-list h3 .avg{margin-left:auto;font-size:11.5px;color:var(--mut);font-weight:600}.lu-list h3 .avg b{color:var(--tx)}
+.lu-list h4{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin:12px 0 2px}
+.lu-list .lv{margin-left:auto;font-weight:700;font-size:13px;white-space:nowrap}
+.subs-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.subs-col h4{font-size:12px;margin:0 0 4px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subs-col ul{list-style:none;margin:0;padding:0}.subs-col li{display:flex;gap:6px;padding:6px 0;border-top:1px solid var(--line);font-size:12px}
+.subs-col .ev-min{color:var(--mut);font-weight:700;min-width:30px}
+.sw{display:flex;flex-direction:column;min-width:0;gap:2px}.sw span{display:flex;align-items:center;gap:4px;overflow:hidden;white-space:nowrap}
+.sw .in{color:#7fe0a3}.sw .out{color:#ff8f9b}.sw .rt{font-size:9.5px}
+.coach-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600}.coach-row span{display:flex;flex-direction:column}.coach-row span:last-child{text-align:right}
+.coach-row small{color:var(--mut);font-weight:500;font-size:11px}
+.cup-list{list-style:none;margin:0;padding:0}
+.cup-list li{display:grid;grid-template-columns:56px 1fr 22px;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid var(--line);position:relative}
+.cup-list li.cur{background:rgba(198,243,107,.08);border-radius:8px}
+.cup-when{display:flex;flex-direction:column;font-size:11.5px;color:var(--mut);font-weight:600}.cup-when small{font-size:10px}
+.cup-list .pens{grid-column:2/4;font-size:10.5px;color:var(--mut)}
+.live-txt{color:var(--live)}
+@media (max-width:380px){.subs-grid{grid-template-columns:1fr}}
+
+.card-box.summary>h3{padding:12px 14px 6px;margin:0}
+.h2h-sum>div{min-width:0}.h2h-sum small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev-txt small{display:block}

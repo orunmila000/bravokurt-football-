@@ -35,7 +35,7 @@ export function normalizeMatch(match,source='SportScore'){
   _homeLogo:first(homeObject.logo,homeObject.crest,homeObject.image,homeObject.teamIconUrl,m.home_logo,m.homeTeamLogo,m.team1?.logo,m.team1?.teamIconUrl,m.teams?.home?.logo),
   _awayLogo:first(awayObject.logo,awayObject.crest,awayObject.image,awayObject.teamIconUrl,m.away_logo,m.awayTeamLogo,m.team2?.logo,m.team2?.teamIconUrl,m.teams?.away?.logo),
   _league:String(first(typeof m.competition==='string'?m.competition:null,m.competition?.name,m.competition_name,m.league?.name,typeof m.league==='string'?m.league:null,m.leagueName,m.tournament?.name,'Football')),
-  _leagueLogo:first(m.competition?.logo,m.league?.logo,m.competition_logo),_leagueSlug:first(m.competition?.slug,m.league?.slug,m.competition_slug,m.leagueSlug),
+  _leagueLogo:first(m.competition?.logo,m.league?.logo,m.competition_logo),_homeSlug:m.home_slug||undefined,_awaySlug:m.away_slug||undefined,_leagueSlug:first(m.competition?.slug,m.league?.slug,m.competition_slug,m.leagueSlug),
   _country:typeof m.country==='string'?m.country:m.country?.name,_countryLogo:first(m.country_logo,m.country?.logo),_venue:typeof m.venue==='string'?m.venue:m.venue?.name,
   _date:safeISODate(kickoff)??kickoff,_rawStatus:rawStatus,_live:live,_halfTime:halfTime,_finished:finished,_hs:hs,_as:as,
   _slug:first(m.slug,m.match_slug,m.id_slug,m.fixture?.slug,slugFromSportScoreUrl(m.url)),_minute:first(m.minute,m.live_minute,m.elapsed,m.time?.elapsed,statusObject.elapsed,m.elapsed_time,m.clock),_postponed:postponed,_delayed:delayed,_popular:m.competition_popular===true,
@@ -148,7 +148,7 @@ export function competitionRank(league,country,popular){
 // Keep only the fields the UI needs, so the day cache stays small (localStorage is ~5 MB on iPhone).
 export function compactMatch(m){
  const out={};
- for(const k of ['_source','_home','_away','_homeLogo','_awayLogo','_league','_leagueLogo','_country','_countryLogo','_date','_rawStatus','_live','_halfTime','_finished','_postponed','_delayed','_popular','_hs','_as','_slug','_minute','_minuteAt','_id','_espnId','_venue'])if(m[k]!==undefined&&m[k]!==null&&m[k]!=='')out[k]=m[k];
+ for(const k of ['_source','_home','_away','_homeLogo','_awayLogo','_league','_leagueLogo','_country','_countryLogo','_date','_rawStatus','_live','_halfTime','_finished','_postponed','_delayed','_popular','_hs','_as','_slug','_minute','_minuteAt','_id','_espnId','_venue','_homeSlug','_awaySlug','_leagueSlug'])if(m[k]!==undefined&&m[k]!==null&&m[k]!=='')out[k]=m[k];
  return out;
 }
 

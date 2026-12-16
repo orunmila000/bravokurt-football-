@@ -57,3 +57,12 @@ No paid API keys are used. Coverage of lineups, statistics and highlights depend
 ## Project identity
 
 Independent BravoKurt Football project by WESTIFAKAY TECHNOLOGIES. Not connected to any other product or repository.
+
+### Extra free sources (round 4)
+- SportScore team widget (/api/widget/team/, CORS open): each team's recent results, used for "Last matches", form and a head-to-head built from both teams' histories when no richer source covers the fixture (small leagues such as the Nigeria Women's Football League).
+- SportScore standings widget: shown only when the table belongs to the current season.
+- 365Scores: recentGames (last matches with competition), squads (age, height, nationality for the Lineups Age/Height views) and games/current (current and previous cup round for cup ties).
+- Official NWFL website (thenwfl.com/wp-json/wp/v2/posts, WordPress REST API with CORS): match previews and wraps that mention both clubs, plus the latest league news, always linked to the original.
+- The written match report/preview at the top of Summary is generated only from published data (score, scorers, cards, possession, form, last meeting); nothing is invented.
+- SofaScore answers 403 "challenge" to requests that do not come from its own site (seen from servers and from iPhone Safari), so the app no longer depends on it; it is used only if it ever answers.
+- Market values are not published by any free source we can use, so there is no Market value view.
