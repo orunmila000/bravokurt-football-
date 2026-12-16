@@ -154,3 +154,5 @@ main{flex:1;padding:12px 12px 24px}
 .vid-caption a,.player-title a{color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}
 .league-table td.club{display:table-cell;max-width:150px;overflow:hidden;text-overflow:ellipsis}.league-table td.club img{vertical-align:middle;margin-right:7px}
 @media (max-width:420px){.league-table th,.league-table td{padding-left:4px;padding-right:4px}.league-table td.club{max-width:120px}}
+[hidden]{display:none!important}
+.league-table td.club *{display:inline;vertical-align:middle}
