@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeMatch,getMatchRows,utcDatesForWATDate,dateKeyWAT} from '../src/football-data.js';
+import {normalizeMatch,getMatchRows,utcDatesForWATDate,dateKeyWAT,slugFromSportScoreUrl,espnEventToMatch,matchKey,espnStandingsRows} from '../src/football-data.js';
 
 test('SportScore names, finished status and genuine 0-0',()=>{
  const m=normalizeMatch({id:42,slug:'alpha-v-beta',home:'Alpha FC',away:'Beta FC',home_score:0,away_score:0,competition:'Test League',kickoff:'2026-11-29T16:00:00Z',status:'finished'});
@@ -21,4 +21,35 @@ test('UTC timestamps are assigned to the correct Nigerian date',()=>{
 });
 test('live and half-time states are recognized; upcoming is not live',()=>{
  assert.equal(normalizeMatch({status:'1H'})._live,true);assert.equal(normalizeMatch({status:'HT'})._halfTime,true);assert.equal(normalizeMatch({status:'finished'})._finished,true);assert.equal(normalizeMatch({status:'upcoming'})._live,false);
+});
+
+test('SportScore list rows derive the detail slug from the url and read live_minute',()=>{
+ const m=normalizeMatch({home:'Richards Bay',away:'Orlando Pirates',status:'live',status_text:'2nd half',live_minute:'88',time:'2026-12-16T13:30:00+00:00',url:'/football/match/richards-bay-vs-orlando-pirates/l7oqdehgp30kr51/'});
+ assert.equal(m._slug,'richards-bay-vs-orlando-pirates');assert.equal(m._minute,'88');assert.equal(m._live,true);assert.equal(m._rawStatus,'2nd half');
+ assert.equal(slugFromSportScoreUrl(undefined),undefined);
+});
+test('postponed matches are not live, finished or upcoming',()=>{
+ const m=normalizeMatch({home:'A',away:'B',status:'upcoming',status_text:'Postponed'});
+ assert.equal(m._postponed,true);assert.equal(m._live,false);
+ const ht=normalizeMatch({home:'A',away:'B',status:'live',status_text:'Half time'});
+ assert.equal(ht._halfTime,true);assert.equal(ht._live,true);
+});
+test('ESPN events map to live, finished and scheduled matches',()=>{
+ const ev=(state,name,description,hs,as)=>({id:'1',date:'2026-12-16T14:30Z',status:{displayClock:"45'+4'",type:{state,name,description}},competitions:[{altGameNote:'Saudi Pro League, Regular Season',competitors:[{homeAway:'home',score:hs,team:{displayName:'Al Fateh'}},{homeAway:'away',score:as,team:{displayName:'Al Kholood'}}]}]});
+ const live=espnEventToMatch(ev('in','STATUS_FIRST_HALF','First Half','1','0'));
+ assert.equal(live._source,'ESPN');assert.equal(live._live,true);assert.equal(live._home,'Al Fateh');assert.equal(live._hs,'1');assert.equal(live._league,'Saudi Pro League');assert.equal(live._minute,'45+4');assert.equal(live._id,'espn-1');
+ const ft=espnEventToMatch(ev('post','STATUS_FULL_TIME','Full Time','2','2'));
+ assert.equal(ft._finished,true);assert.equal(ft._live,false);
+ const pre=espnEventToMatch(ev('pre','STATUS_SCHEDULED','Scheduled','0','0'));
+ assert.equal(pre._live,false);assert.equal(pre._finished,false);assert.equal(pre._hs??null,null);
+});
+test('team names from different providers match for de-duplication',()=>{
+ assert.equal(matchKey({_home:'Arsenal FC',_away:'Chelsea'}),'arsenal|chelsea');
+ assert.equal(matchKey({_home:'Atlético Madrid',_away:'Sevilla FC'}),matchKey({_home:'Atletico Madrid',_away:'Sevilla'}));
+});
+test('ESPN standings rows are normalized and sorted by rank',()=>{
+ const rows=espnStandingsRows({children:[{standings:{entries:[
+  {team:{displayName:'B',logos:[{href:'b.png'}]},stats:[{name:'rank',displayValue:'2'},{name:'points',displayValue:'10'}]},
+  {team:{displayName:'A'},stats:[{name:'rank',displayValue:'1'},{name:'points',displayValue:'12'}]}]}}]});
+ assert.deepEqual(rows.map(r=>r.team.name),['A','B']);assert.equal(rows[1].team.logo,'b.png');assert.equal(rows[0].points,'12');
 });

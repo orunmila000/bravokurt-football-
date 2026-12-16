@@ -44,6 +44,10 @@ async function mockFeeds(page) {
     return route.fulfill({json:{matches:[]}});
   });
 
+  // ESPN is a supplementary source; keep browser tests deterministic and offline from it.
+  await page.route('https://site.api.espn.com/**', route => route.fulfill({json:{events:[],children:[]}}));
+  await page.route('https://sports.core.api.espn.com/**', route => route.fulfill({status:404,json:{}}));
+
   await page.route('https://api.openligadb.de/**', async route => {
     const url = new URL(route.request().url());
     if (url.pathname.startsWith('/getavailableleagues/')) {
@@ -112,4 +116,41 @@ test('mobile navigation opens and WAT clock renders', async ({page}) => {
   await page.locator('#menuBtn').click();
   await expect(page.locator('.desktop-nav')).toHaveClass(/nav-open/);
   await expect(page.locator('#watClock')).toContainText('WAT');
+});
+
+test('real SportScore list rows expose match centre, live minute and postponed labels', async ({page}) => {
+  await mockFeeds(page);
+  await page.route('https://sportscore.com/api/v1/fixtures/**', route => {
+    const day = new URL(route.request().url()).searchParams.get('date');
+    if (day !== today) return route.fulfill({json:{matches:[]}});
+    return route.fulfill({json:{matches:[
+      {home:'Richards Bay',away:'Orlando Pirates',home_score:'0',away_score:'1',status:'live',status_text:'2nd half',live_minute:'88',time:today+'T13:30:00+00:00',competition:'South Africa Premier Soccer League',url:'/football/match/richards-bay-vs-orlando-pirates/l7oqdehgp30kr51/'},
+      {home:'Delayed Town',away:'Waiting FC',home_score:null,away_score:null,status:'upcoming',status_text:'Postponed',live_minute:null,time:today+'T18:00:00+00:00',competition:'Test League',url:'/football/match/delayed-town-vs-waiting-fc/abc123/'}
+    ]}});
+  });
+  let requestedSlug = '';
+  await page.route('https://sportscore.com/api/widget/match/**', route => {
+    requestedSlug = new URL(route.request().url()).searchParams.get('slug') || '';
+    return route.fulfill({json:{match:{home:'Richards Bay',away:'Orlando Pirates',home_score:'0',away_score:'1',status:'live',status_text:'2nd half',live_minute:'88',time:today+'T13:30:00+00:00',competition:'South Africa Premier Soccer League',venue:'Richards Bay Stadium',incidents:[{time:51,type:'Goal',side:'away',player:'Sample Scorer'}],lineups:{home_xi:[{name:'Home Keeper',number:1,position:'G'}],away_xi:[]},stats:[]}}});
+  });
+  await page.goto('/');
+  const live = page.locator('.match-card').filter({hasText:'Richards Bay'});
+  await expect(live).toContainText('2H · 88′');
+  await expect(page.locator('#liveCount')).toContainText('1 LIVE');
+  await expect(page.locator('.match-card').filter({hasText:'Delayed Town'})).toContainText('PPD');
+  await expect(page.locator('.match-card:disabled')).toHaveCount(0);
+  await live.click();
+  await expect(page.locator('#matchDetail')).toContainText('Sample Scorer');
+  await expect(page.locator('#matchDetail')).toContainText('Home Keeper');
+  await expect(page.locator('#matchDetail')).toContainText('Richards Bay Stadium');
+  expect(requestedSlug).toBe('richards-bay-vs-orlando-pirates');
+});
+
+test('team search filters the match list', async ({page}) => {
+  await mockFeeds(page);
+  await page.goto('/');
+  await expect(page.locator('.match-card')).toHaveCount(2);
+  await page.locator('#matchSearch').fill('harbour');
+  await expect(page.locator('.match-card')).toHaveCount(1);
+  await expect(page.locator('.match-card')).toContainText('Harbour FC');
 });

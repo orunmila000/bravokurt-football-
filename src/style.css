@@ -142,3 +142,13 @@ body.modal-open{overflow:hidden}
 .hero-art .orbit-one{width:390px;height:255px}
 .hero-art .orbit-two{width:310px;height:400px}
 @media(max-width:640px){.hero-brand-logo{width:145px}.hero-art{height:225px}}
+
+/* Search, contact, ads and postponed states */
+.match-search{margin:0 0 12px}.match-search input{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);color:#f4f5ef;padding:11px 14px;font:500 13px 'DM Sans',sans-serif;border-radius:4px}.match-search input::placeholder{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.match-status.postponed{color:#f0b35a}
+.footer-contact{display:flex;gap:14px;flex-wrap:wrap}.footer-contact a{color:var(--lime)}
+.ad-slot:not([hidden]){display:block;margin:18px auto;max-width:100%;min-height:90px;text-align:center}
+.stats-list li small{text-align:right}
+/* Mobile: bring scores up the page */
+@media(max-width:640px){.hero-compact{padding-top:18px;padding-bottom:14px}.hero-compact .hero-art{height:96px}.hero-brand-logo{width:88px}.hero-compact h1{font-size:38px;letter-spacing:-2px;margin-bottom:8px}.hero-compact h1 br{display:none}.hero-compact h1 em::before{content:' '}.hero-sub{font-size:12px;line-height:1.6;margin-bottom:0}.hero-compact .eyebrow{margin-bottom:8px}.ticker{height:40px}.content-section{padding-top:32px;padding-bottom:40px}.date-navigation,.date-shortcuts{flex-wrap:wrap}.status-legend{font-size:9px}.league-group-heading{position:sticky;top:0}}

@@ -1,4 +1,4 @@
-const CACHE = 'bravokurt-shell-v10';
+const CACHE = 'bravokurt-shell-v11';
 const CORE = ['/', '/manifest.webmanifest', '/favicon.svg', '/icon.svg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/social-preview.png'];
 
 self.addEventListener('install', event => {

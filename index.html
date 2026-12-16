@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<meta name="description" content="BravoKurt Football brings you live football scores, fixtures, results and match details in one place. Follow the game with clear, reliable football updates.">
+<meta name="description" content="BravoKurt Football: live football scores, today's fixtures, results, league tables and match details for the Premier League, La Liga, NPFL and leagues worldwide. Times in WAT.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-6970537642038965">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6970537642038965" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BravoKurt Football","url":"https://bravokurt-football.onrender.com/","description":"Live football scores, fixtures, results, league tables and match details.","publisher":{"@type":"Organization","name":"WESTIFAKAY TECHNOLOGIES"}}</script>
 <meta name="application-name" content="BravoKurt Football">
 <meta name="apple-mobile-web-app-title" content="BravoKurt">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>BravoKurt Football | Live scores, fixtures & results</title>
+<title>BravoKurt Football | Live Football Scores, Fixtures, Results & Tables</title>
 </head>
 <body><div id="app">
 <header class="topbar"><a class="brand" href="/" aria-label="BravoKurt Football home"><span class="brand-mark" aria-hidden="true"><img src="/icon.svg" alt=""></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a>
@@ -49,13 +53,18 @@
 <button class="date-shortcut" data-date-offset="7">Next week</button>
 <span class="wat-clock" id="watClock">WAT --:--:--</span>
 </div>
-<div class="status-legend" aria-label="Match status legend"><span><i class="legend-live"></i> LIVE</span><span>1H · First half</span><span>HT · Half-time</span><span>2H · Second half</span><span>FT · Full-time</span><span>ET · Extra time</span><span>PEN · Penalties</span></div><p class="match-summary" id="matchSummary">Loading match schedule…</p><div class="filter-row"><button class="filter active" data-filter="all">All matches</button><button class="filter" data-filter="live">● Live</button><button class="filter" data-filter="upcoming">Upcoming</button><button class="filter" data-filter="finished">Finished</button></div>
+<div class="status-legend" aria-label="Match status legend"><span><i class="legend-live"></i> LIVE</span><span>1H · First half</span><span>HT · Half-time</span><span>2H · Second half</span><span>FT · Full-time</span><span>ET · Extra time</span><span>PEN · Penalties</span></div><p class="match-summary" id="matchSummary">Loading match schedule…</p><div class="match-search"><label class="sr-only" for="matchSearch">Search team or competition</label><input id="matchSearch" type="search" placeholder="Search team or competition" autocomplete="off" enterkeyhint="search"></div>
+<div class="filter-row"><button class="filter active" data-filter="all">All matches</button><button class="filter" data-filter="live">● Live</button><button class="filter" data-filter="upcoming">Upcoming</button><button class="filter" data-filter="finished">Finished</button></div>
+<!-- Ad slot (below the filters). Auto ads are loaded above; to add a manual display unit, paste the AdSense unit code here and fill data-ad-slot with the real unit ID from the AdSense account. No unit ID has been invented. -->
+<aside class="ad-slot" data-ad-placement="scores-top" aria-label="Advertisement" hidden></aside>
 <div class="match-grid" id="matchGrid"><div class="loading-card"><span class="loader"></span><p>Connecting to real football data…</p></div></div>
 <p class="source-note" id="sourceNote">Loading football feeds…</p></section>
 <section class="feature-band"><div><p class="eyebrow">THE DETAILS MATTER</p><h2>More than<br><em>the score.</em></h2></div><p>Open a match to explore the events, lineups and statistics actually published by the data provider. If a detail is not available, we say so — no invented records.</p></section>
-<section class="content-section secondary" id="competitionSection"><div class="section-heading"><div><p class="eyebrow">FOLLOW THE RACE</p><h2>League tables</h2></div><span class="subtle">LIVE STANDINGS WHEN AVAILABLE</span></div><p class="competition-intro">Choose a competition to see its published table and team positions.</p><div class="competition-tabs" id="competitionTabs"><button class="filter active" data-league="premier-league">Premier League</button><button class="filter" data-league="la-liga">La Liga</button><button class="filter" data-league="serie-a">Serie A</button><button class="filter" data-league="bundesliga">Bundesliga</button><button class="filter" data-league="uefa-champions-league">Champions League</button></div><div id="standingsPanel" class="standings-panel"><p class="detail-muted">Select a competition to load the latest available standings.</p></div></section>
+<section class="content-section secondary" id="competitionSection"><div class="section-heading"><div><p class="eyebrow">FOLLOW THE RACE</p><h2>League tables</h2></div><span class="subtle">LIVE STANDINGS WHEN AVAILABLE</span></div><p class="competition-intro">Choose a competition to see its published table and team positions.</p><div class="competition-tabs" id="competitionTabs"><button class="filter active" data-league="premier-league">Premier League</button><button class="filter" data-league="la-liga">La Liga</button><button class="filter" data-league="serie-a">Serie A</button><button class="filter" data-league="bundesliga">Bundesliga</button><button class="filter" data-league="uefa-champions-league">Champions League</button><button class="filter" data-league="ligue-1">Ligue 1</button><button class="filter" data-league="npfl">NPFL</button></div><div id="standingsPanel" class="standings-panel"><p class="detail-muted">Select a competition to load the latest available standings.</p></div></section>
 <section class="content-section secondary" id="playersSection"><div class="section-heading"><div><p class="eyebrow">THE FINISHERS</p><h2>Top scorers</h2></div><span class="subtle">PLAYER LEADERS</span></div><div class="competition-tabs" id="scorerTabs"><button class="filter active" data-scorer="premier-league">Premier League</button><button class="filter" data-scorer="la-liga">La Liga</button><button class="filter" data-scorer="serie-a">Serie A</button><button class="filter" data-scorer="uefa-champions-league">Champions League</button></div><div id="scorersPanel" class="standings-panel"><p class="detail-muted">Loading published player scoring leaders…</p></div></section>
 </main>
 <div class="match-modal" id="matchModal" hidden><section class="match-dialog" role="dialog" aria-modal="true" aria-labelledby="matchDialogTitle"><div class="modal-head"><h2 id="matchDialogTitle">Match centre</h2><button id="closeMatch" class="modal-close" aria-label="Close match details">×</button></div><div id="matchDetail"></div></section></div>
-<footer><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><img src="/icon.svg" alt=""></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a><p>Made for the love of football.</p><span>© <span id="year"></span> BRAVOKURT FOOTBALL</span></footer>
+<!-- Ad slot (above the footer). Add a manual AdSense unit here only with a real unit ID from the account. -->
+<aside class="ad-slot" data-ad-placement="footer" aria-label="Advertisement" hidden></aside>
+<footer><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><img src="/icon.svg" alt=""></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a><p>Made for the love of football.</p><nav class="footer-contact" aria-label="Contact"><a href="https://wa.me/message/EQBYFXYE5IFTE1" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:westifatechnologyhub@gmail.com">westifatechnologyhub@gmail.com</a></nav><span>© <span id="year"></span> BRAVOKURT FOOTBALL</span></footer>
 </div><script type="module" src="/src/main.js"></script></body></html>
