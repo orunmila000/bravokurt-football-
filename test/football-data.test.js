@@ -8,7 +8,7 @@ test('SportScore names, finished status and genuine 0-0',()=>{
 });
 test('OpenLigaDB UTC kickoff and full-time score take precedence',()=>{
  const m=normalizeMatch({matchID:7,matchDateTime:'2026-01-01T18:00:00',matchDateTimeUTC:'2026-01-01T17:00:00Z',team1:{teamName:'North FC',teamIconUrl:'https://example.com/north.png'},team2:{teamName:'South FC'},leagueName:'Sample League',matchIsFinished:true,matchResults:[{resultTypeID:1,resultOrderID:1,pointsTeam1:1,pointsTeam2:0,resultName:'Halbzeit'},{resultTypeID:2,resultOrderID:2,pointsTeam1:2,pointsTeam2:1,resultName:'Endergebnis'}]},'OpenLigaDB');
- assert.equal(m._date,'2026-01-01T17:00:00Z');assert.equal(m._home,'North FC');assert.equal(m._away,'South FC');assert.equal(m._hs,2);assert.equal(m._as,1);assert.equal(m._finished,true);assert.equal(m._homeLogo,'https://example.com/north.png');
+ assert.equal(m._date,'2026-01-01T17:00:00.000Z');assert.equal(m._home,'North FC');assert.equal(m._away,'South FC');assert.equal(m._hs,2);assert.equal(m._as,1);assert.equal(m._finished,true);assert.equal(m._homeLogo,'https://example.com/north.png');
 });
 test('handles supported API response envelopes',()=>{
  const row={id:1};assert.deepEqual(getMatchRows({matches:[row]}),[row]);assert.deepEqual(getMatchRows({fixtures:[row]}),[row]);assert.deepEqual(getMatchRows({data:{matches:[row]}}),[row]);assert.deepEqual(getMatchRows([row]),[row]);assert.deepEqual(getMatchRows({error:'offline'}),[]);

@@ -2,19 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f">
-<meta name="description" content="BravoKurt Football: live football scores, today's fixtures, results, league tables and match details for the Premier League, La Liga, NPFL and leagues worldwide. Times in WAT.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="description" content="BravoKurt Football: live football scores, today's fixtures, results, lineups, match stats, league tables and highlight videos for the Premier League, LaLiga, NPFL and leagues worldwide. Times in WAT.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-adsense-account" content="ca-pub-6970537642038965">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6970537642038965" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BravoKurt Football","url":"https://bravokurt-football-03ez.onrender.com/","description":"Live football scores, fixtures, results, league tables and match details.","publisher":{"@type":"Organization","name":"WESTIFAKAY TECHNOLOGIES"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BravoKurt Football","url":"https://bravokurt-football-03ez.onrender.com/","description":"Live football scores, fixtures, results, lineups, match stats, league tables and highlights.","publisher":{"@type":"Organization","name":"WESTIFAKAY TECHNOLOGIES"}}</script>
 <meta name="application-name" content="BravoKurt Football">
 <meta name="apple-mobile-web-app-title" content="BravoKurt">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:site_name" content="BravoKurt Football">
-<meta property="og:title" content="BravoKurt Football — Live Scores, Fixtures & Results">
-<meta property="og:description" content="Live football scores, fixtures, results and match details — all in one place. Follow every match with BravoKurt.">
+<meta property="og:title" content="BravoKurt Football — Live Scores, Fixtures, Lineups & Highlights">
+<meta property="og:description" content="Live football scores, fixtures, results, lineups, stats and highlight videos — all in one place. Follow every match with BravoKurt.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bravokurt-football-03ez.onrender.com/">
 <meta property="og:image" content="https://bravokurt-football-03ez.onrender.com/social-preview.png?v=7">
@@ -24,47 +25,94 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="BravoKurt crowned football BK crest with live scores, fixtures and results">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BravoKurt Football — Live Scores, Fixtures & Results">
-<meta name="twitter:description" content="Live football scores, fixtures, results and match details — all in one place. Follow every match with BravoKurt.">
+<meta name="twitter:title" content="BravoKurt Football — Live Scores, Fixtures, Lineups & Highlights">
+<meta name="twitter:description" content="Live football scores, fixtures, results, lineups, stats and highlight videos — all in one place.">
 <meta name="twitter:image" content="https://bravokurt-football-03ez.onrender.com/social-preview.png?v=7">
 <link rel="canonical" href="https://bravokurt-football-03ez.onrender.com/">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg?v=7" type="image/svg+xml"><link rel="icon" href="/icon.svg?v=7" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" sizes="180x180">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>BravoKurt Football | Live Football Scores, Fixtures, Results & Tables</title>
+<link rel="preconnect" href="https://sportscore.com" crossorigin>
+<link rel="preconnect" href="https://site.api.espn.com" crossorigin>
+<link rel="dns-prefetch" href="https://img.thesports.com">
+<title>BravoKurt Football | Live Football Scores, Fixtures, Lineups, Stats & Highlights</title>
 </head>
-<body><div id="app">
-<header class="topbar"><a class="brand" href="/" aria-label="BravoKurt Football home"><span class="brand-mark" aria-hidden="true"><img src="/icon.svg" alt=""></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a>
-<nav class="desktop-nav" aria-label="Main navigation"><a class="nav-link active" href="#mainContent">Scores</a><a class="nav-link" href="#mainContent" data-filter-link="upcoming">Fixtures</a><a class="nav-link" href="#competitionSection">Tables</a><a class="nav-link" href="#playersSection">Players</a></nav>
-<div class="top-actions"><span class="live-indicator"><i></i><span id="liveCount">FOOTBALL</span></span><span id="updatedAt" class="updated-at">Connecting…</span><button class="icon-button" id="installBtn" aria-label="Install BravoKurt Football" title="Install BravoKurt Football" hidden><span aria-hidden="true">↓</span><span class="install-label">Install</span></button><button class="menu-button" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">☰</button></div></header>
-<main>
-<section class="hero hero-compact"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> BRAVOKURT FOOTBALL</p><h1>Football.<br><em>In full.</em></h1><p class="hero-sub">Live scores, match results and fixtures — clearly organised, with real match information.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><img class="hero-brand-logo" src="/icon.svg" alt="BravoKurt crowned football and BK crest"><div class="art-label">THE GAME, IN FULL</div></div></section>
-<section class="ticker"><span class="ticker-label">MATCH CENTRE</span><div class="ticker-track"><span>LIVE SCORES</span><b>✳</b><span>FIXTURES</span><b>✳</b><span>RESULTS</span><b>✳</b><span>COMPETITIONS</span></div></section>
-<section class="content-section" id="mainContent"><div class="section-heading"><div><p class="eyebrow">THE PITCH</p><h2 id="sectionTitle">Football scores</h2><div class="date-chip" id="todayLabel"></div></div><span class="subtle" id="dateContext">TODAY</span></div>
-<div class="date-navigation"><button class="date-step" id="prevDate" aria-label="Previous day">←</button><button class="today-button" id="todayBtn">Today</button><label class="date-picker-label" for="dateInput">Choose date</label><input id="dateInput" type="date"><button class="date-step" id="nextDate" aria-label="Next day">→</button></div>
-<div class="date-shortcuts" aria-label="Quick date filters">
-<button class="date-shortcut" data-date-offset="-7">Last week</button>
-<button class="date-shortcut" data-date-offset="-1">Yesterday</button>
-<button class="date-shortcut active" data-date-offset="0">Today</button>
-<button class="date-shortcut" data-date-offset="1">Tomorrow</button>
-<button class="date-shortcut" data-date-offset="7">Next week</button>
-<span class="wat-clock" id="watClock">WAT --:--:--</span>
-</div>
-<div class="status-legend" aria-label="Match status legend"><span><i class="legend-live"></i> LIVE</span><span>1H · First half</span><span>HT · Half-time</span><span>2H · Second half</span><span>FT · Full-time</span><span>ET · Extra time</span><span>PEN · Penalties</span></div><p class="match-summary" id="matchSummary">Loading match schedule…</p><div class="match-search"><label class="sr-only" for="matchSearch">Search team or competition</label><input id="matchSearch" type="search" placeholder="Search team or competition" autocomplete="off" enterkeyhint="search"></div>
-<div class="filter-row"><button class="filter active" data-filter="all">All matches</button><button class="filter" data-filter="live">● Live</button><button class="filter" data-filter="upcoming">Upcoming</button><button class="filter" data-filter="finished">Finished</button></div>
-<!-- Ad slot (below the filters). Auto ads are loaded above; to add a manual display unit, paste the AdSense unit code here and fill data-ad-slot with the real unit ID from the AdSense account. No unit ID has been invented. -->
-<aside class="ad-slot" data-ad-placement="scores-top" aria-label="Advertisement" hidden></aside>
-<div class="match-grid" id="matchGrid"><div class="loading-card"><span class="loader"></span><p>Connecting to real football data…</p></div></div>
-<p class="source-note" id="sourceNote">Loading football feeds…</p></section>
-<section class="feature-band"><div><p class="eyebrow">THE DETAILS MATTER</p><h2>More than<br><em>the score.</em></h2></div><p>Open a match to explore the events, lineups and statistics actually published by the data provider. If a detail is not available, we say so — no invented records.</p></section>
-<section class="content-section secondary" id="competitionSection"><div class="section-heading"><div><p class="eyebrow">FOLLOW THE RACE</p><h2>League tables</h2></div><span class="subtle">LIVE STANDINGS WHEN AVAILABLE</span></div><p class="competition-intro">Choose a competition to see its published table and team positions.</p><div class="competition-tabs" id="competitionTabs"><button class="filter active" data-league="premier-league">Premier League</button><button class="filter" data-league="la-liga">La Liga</button><button class="filter" data-league="serie-a">Serie A</button><button class="filter" data-league="bundesliga">Bundesliga</button><button class="filter" data-league="uefa-champions-league">Champions League</button><button class="filter" data-league="ligue-1">Ligue 1</button><button class="filter" data-league="npfl">NPFL</button></div><div id="standingsPanel" class="standings-panel"><p class="detail-muted">Select a competition to load the latest available standings.</p></div></section>
-<section class="content-section secondary" id="playersSection"><div class="section-heading"><div><p class="eyebrow">THE FINISHERS</p><h2>Top scorers</h2></div><span class="subtle">PLAYER LEADERS</span></div><div class="competition-tabs" id="scorerTabs"><button class="filter active" data-scorer="premier-league">Premier League</button><button class="filter" data-scorer="la-liga">La Liga</button><button class="filter" data-scorer="serie-a">Serie A</button><button class="filter" data-scorer="uefa-champions-league">Champions League</button></div><div id="scorersPanel" class="standings-panel"><p class="detail-muted">Loading published player scoring leaders…</p></div></section>
+<body>
+<div id="app">
+<header class="top">
+ <a class="brand" href="/" aria-label="BravoKurt Football home"><img src="/icon.svg" width="34" height="34" alt=""><span class="brand-name">BravoKurt<small>FOOTBALL</small></span></a>
+ <div class="top-right">
+  <button class="live-pill" id="livePill" type="button" hidden><i></i><b id="liveCount">0</b>&nbsp;LIVE</button>
+  <button class="ghost-btn" id="installBtn" type="button" hidden>Install</button>
+ </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Sections">
+ <button type="button" class="tab active" data-tab="scores">Scores</button>
+ <button type="button" class="tab" data-tab="live">Live<span class="tab-count" id="liveTabCount"></span></button>
+ <button type="button" class="tab" data-tab="favourites">Favourites</button>
+ <button type="button" class="tab" data-tab="highlights">Highlights</button>
+ <button type="button" class="tab" data-tab="tables">Tables</button>
+</nav>
+<main id="mainContent">
+ <section class="view" id="scoresView">
+  <div class="day-strip" id="dayStrip" aria-label="Choose a day"></div>
+  <div class="toolbar">
+   <div class="chips" id="filterChips" role="group" aria-label="Match filter">
+    <button type="button" class="chip active" data-filter="all">All</button>
+    <button type="button" class="chip" data-filter="live"><i class="dot"></i>Live</button>
+    <button type="button" class="chip" data-filter="finished">Finished</button>
+    <button type="button" class="chip" data-filter="upcoming">Upcoming</button>
+   </div>
+   <label class="search"><span class="sr-only">Search team or competition</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 0 1 5.17 10.44l4.45 4.44-1.42 1.42-4.44-4.45A6.5 6.5 0 1 1 10.5 4Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg><input id="matchSearch" type="search" placeholder="Search team or league" autocomplete="off" enterkeyhint="search"></label>
+  </div>
+  <div class="list-head"><h1 id="listTitle">Live football scores today</h1><span class="updated" id="updatedAt"></span></div>
+  <p class="match-summary" id="matchSummary"></p>
+  <div class="match-list" id="matchList" aria-live="polite">
+   <div class="skeleton"><div class="sk-head"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-head"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div></div>
+  </div>
+  <!-- Ad slot (below the match list). AdSense Auto ads are loaded in <head>. To add a manual display unit, paste the unit code here with the real data-ad-slot ID from the AdSense account. No unit ID has been invented. -->
+  <aside class="ad-slot" data-ad-placement="scores-bottom" aria-label="Advertisement" hidden></aside>
+  <p class="source-note" id="sourceNote">Scores: <a href="https://sportscore.com/" rel="dofollow">Powered by SportScore</a>, with ESPN and OpenLigaDB. Times in West Africa Time (WAT).</p>
+ </section>
+ <section class="view" id="highlightsView" hidden>
+  <div class="view-head"><h2>Highlights</h2><p>Official match highlights from league and broadcaster YouTube channels. Videos play right here.</p></div>
+  <div class="chips scroll" id="hlChips"></div>
+  <div class="hl-grid" id="hlGrid"></div>
+ </section>
+ <section class="view" id="tablesView" hidden>
+  <div class="view-head"><h2>League tables</h2></div>
+  <div class="chips scroll" id="competitionTabs">
+   <button type="button" class="chip active" data-league="premier-league">Premier League</button>
+   <button type="button" class="chip" data-league="la-liga">LaLiga</button>
+   <button type="button" class="chip" data-league="serie-a">Serie A</button>
+   <button type="button" class="chip" data-league="bundesliga">Bundesliga</button>
+   <button type="button" class="chip" data-league="ligue-1">Ligue 1</button>
+   <button type="button" class="chip" data-league="uefa-champions-league">Champions League</button>
+   <button type="button" class="chip" data-league="npfl">NPFL</button>
+   <button type="button" class="chip" data-league="saudi-pro-league">Saudi Pro League</button>
+  </div>
+  <div id="standingsPanel" class="panel"></div>
+  <div class="view-head"><h2>Top scorers</h2></div>
+  <div id="scorersPanel" class="panel"></div>
+ </section>
+ <section class="about">
+  <h2>About BravoKurt Football</h2>
+  <p>BravoKurt Football brings you live football scores, fixtures and results from the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, the Champions League, NPFL and hundreds of competitions worldwide. Open any match for live events, lineups on a pitch, match statistics, team form, league tables and official highlight videos. Star your favourite matches and leagues to keep them at the top.</p>
+ </section>
+ <!-- Ad slot (above the footer). Add a manual AdSense unit here only with a real unit ID from the account. -->
+ <aside class="ad-slot" data-ad-placement="footer" aria-label="Advertisement" hidden></aside>
 </main>
-<div class="match-modal" id="matchModal" hidden><section class="match-dialog" role="dialog" aria-modal="true" aria-labelledby="matchDialogTitle"><div class="modal-head"><h2 id="matchDialogTitle">Match centre</h2><button id="closeMatch" class="modal-close" aria-label="Close match details">×</button></div><div id="matchDetail"></div></section></div>
-<!-- Ad slot (above the footer). Add a manual AdSense unit here only with a real unit ID from the account. -->
-<aside class="ad-slot" data-ad-placement="footer" aria-label="Advertisement" hidden></aside>
-<footer><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><img src="/icon.svg" alt=""></span><span class="brand-name">BRAVOKURT<span>FOOTBALL</span></span></a><p>Made for the love of football.</p><nav class="footer-contact" aria-label="Contact"><a href="https://wa.me/message/EQBYFXYE5IFTE1" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:westifatechnologyhub@gmail.com">westifatechnologyhub@gmail.com</a></nav><span>© <span id="year"></span> BRAVOKURT FOOTBALL</span></footer>
-</div><script type="module" src="/src/main.js"></script></body></html>
+<footer class="foot"><img src="/icon.svg" width="22" height="22" alt=""><span>A product of <b>WESTIFAKAY TECHNOLOGIES</b></span><span class="foot-copy">© <span id="year"></span> BravoKurt Football</span></footer>
+</div>
+<div class="mc" id="matchModal" hidden>
+ <section class="mc-sheet" role="dialog" aria-modal="true" aria-labelledby="mcTitle">
+  <header class="mc-top"><button type="button" class="icon-btn" id="closeMatch" aria-label="Close match centre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button><h2 id="mcTitle">Match centre</h2><button type="button" class="icon-btn star-btn" id="mcStar" aria-label="Add to favourites" aria-pressed="false">★</button></header>
+  <div id="matchDetail" class="mc-body"></div>
+ </section>
+</div>
+<div class="player" id="videoPlayer" hidden>
+ <div class="player-box" role="dialog" aria-modal="true" aria-label="Highlight video"><button type="button" class="icon-btn player-close" id="closeVideo" aria-label="Close video">×</button><div class="player-frame" id="videoFrame"></div><p class="player-title" id="videoTitle"></p></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
