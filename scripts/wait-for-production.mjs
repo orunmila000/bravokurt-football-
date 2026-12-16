@@ -1,4 +1,4 @@
-const base = process.env.PRODUCTION_URL || 'https://bravokurt-football.onrender.com';
+const base = process.env.PRODUCTION_URL || 'https://bravokurt-football-03ez.onrender.com';
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 for (let attempt = 1; attempt <= 30; attempt++) {

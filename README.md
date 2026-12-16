@@ -47,7 +47,7 @@ The deployed website is the current deliverable. Native iOS/Android apps, push-n
 
 ## Preview and deployment
 
-- Website: https://bravokurt-football.onrender.com
+- Website: https://bravokurt-football-03ez.onrender.com (free static site in the ifanioba0 Render workspace; the older bravokurt-football.onrender.com is suspended for billing)
 - Repository: https://github.com/orunmila000/bravokurt-football-
 - Render build command: `npm install && npm run build`
 - Render publish directory: `dist`
