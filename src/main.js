@@ -349,7 +349,8 @@ async function fetchDetail(m,onUpdate){
   const hist=side=>arr(x.s365Hist?.[side]).length?x.s365Hist[side]:arr(x.ssHist?.[side]);
   d.history={home:hist('home'),away:hist('away')};
   d.historySrc=arr(x.s365Hist?.home).length||arr(x.s365Hist?.away).length?'365Scores':(d.history.home.length||d.history.away.length)?'SportScore':'';
-  if(!arr(d.h2h).length){
+  d.h2h=arr(d.h2h).filter(g=>isFixtureOf(g,m._home,m._away));
+  if(!d.h2h.length){
    const lists=[x.s365Hist?.home,x.s365Hist?.away,x.ssHist?.home,x.ssHist?.away].filter(Boolean);
    const h=h2hFromHistory(lists,m._home,m._away).filter(g=>Math.abs(Date.parse(g.date)-Date.parse(m._date))>6*3600e3);
    if(h.length)d.h2h=h.slice(0,10);

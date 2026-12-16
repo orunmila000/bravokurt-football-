@@ -107,7 +107,7 @@ export function s365CupRounds(json,stageName){
 // Official NWFL articles: keep posts within ~10 days of kick-off that mention both clubs, and pull
 // out the paragraphs about this fixture.
 const decode=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&#8217;|&rsquo;/g,'’').replace(/&#8216;|&lsquo;/g,'‘').replace(/&#8220;|&#8221;|&ldquo;|&rdquo;/g,'"').replace(/&#8211;|&ndash;/g,'–').replace(/&#8212;|&mdash;/g,'—').replace(/&amp;/g,'&').replace(/&nbsp;|&#160;/g,' ').replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(Number(c))).replace(/\s+/g,' ').trim();
-const STOP=new Set(['women','queens','angels','fc','w','the','ladies','amazons','babes','fc.','f.c.']);
+const STOP=new Set(['women','queens','angels','fc','w','the','ladies','amazons','babes','fc.','f.c.','city','united','town','county','athletic','rovers','wanderers','club','sporting','real','sc','ac','cf','afc','fk','sk','sv','cd','ud','sd','u19','u20','u21','u23','ii','b']);
 export function clubKeys(name){
  const words=normalizeTeamName(String(name).replace(/\(w\)|women/ig,'')).split(' ').filter(Boolean);
  const keys=words.filter(w=>w.length>=3&&!STOP.has(w));
