@@ -9,7 +9,7 @@ img{display:block}
 /* top bar */
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:rgba(10,14,19,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
 .brand{display:flex;align-items:center;gap:10px}.brand img{border-radius:9px}
-.brand-name{display:flex;flex-direction:column;font-weight:800;font-size:16px;letter-spacing:-.3px;line-height:1.05}.brand-name small{font-size:9px;font-weight:700;letter-spacing:2.6px;color:var(--acc)}
+.brand-name{display:flex;flex-direction:column;font-weight:800;font-size:16px;letter-spacing:-.3px;line-height:1.05;white-space:nowrap}.brand-name small{font-size:9px;font-weight:700;letter-spacing:2.6px;color:var(--acc)}
 .top-right{display:flex;gap:8px;align-items:center}
 .live-pill{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.6px;padding:6px 10px;border-radius:999px;background:rgba(255,77,94,.12);color:#ff8a96}
 .live-pill i{width:7px;height:7px;border-radius:50%;background:var(--live);animation:pulse 1.4s ease-in-out infinite}

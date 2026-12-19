@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-<title id="title">BravoKurt Football — Live Scores, Fixtures and Results</title>
-<desc id="desc">The official BravoKurt crowned football BK app icon with live football scores, fixtures, results and match details.</desc>
+<title id="title">BravoScore — Live Scores, Fixtures and Results</title>
+<desc id="desc">The official BravoScore crowned football BS app icon with live football scores, fixtures, results and match details.</desc>
 <defs>
   <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102b4b"/><stop offset=".55" stop-color="#071321"/><stop offset="1" stop-color="#030812"/></linearGradient>
   <radialGradient id="glow"><stop stop-color="#1d6d63" stop-opacity=".55"/><stop offset="1" stop-color="#1d6d63" stop-opacity="0"/></radialGradient>
@@ -32,11 +32,11 @@
 <path d="M77 350c72-83 141-113 221-105 48 5 91 22 139 7-42 32-87 51-145 49-70-2-119 19-171 67l-30 26Z" fill="url(#silver)" stroke="#05070b" stroke-width="9" stroke-linejoin="round"/>
 <path d="M90 352c62-62 126-89 194-94" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/>
 <text x="246" y="407" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="125" font-weight="900" font-style="italic" fill="#fff" stroke="#05070b" stroke-width="9" paint-order="stroke">B</text>
-<text x="334" y="407" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="125" font-weight="900" font-style="italic" fill="#f2c447" stroke="#05070b" stroke-width="9" paint-order="stroke">K</text>
+<text x="334" y="407" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="125" font-weight="900" font-style="italic" fill="#f2c447" stroke="#05070b" stroke-width="9" paint-order="stroke">S</text>
 
 </svg>
 <g font-family="Arial,Helvetica,sans-serif">
-  <text x="545" y="230" fill="#f5f8f5" font-size="82" font-weight="800" letter-spacing="-3">Bravo<tspan fill="#a8ed55">Kurt</tspan></text>
+  <text x="545" y="230" fill="#f5f8f5" font-size="74" font-weight="800" letter-spacing="-3">Bravo<tspan fill="#a8ed55">Score</tspan></text>
   <text x="552" y="290" fill="#c9d8e4" font-size="26" font-weight="700" letter-spacing="11">FOOTBALL</text>
   <rect x="552" y="330" width="82" height="5" rx="2.5" fill="url(#lime)"/>
   <text x="552" y="410" fill="#f7faf7" font-size="44" font-weight="800">Live scores. Fixtures.</text>

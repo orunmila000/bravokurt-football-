@@ -10,7 +10,7 @@ for (let attempt = 1; attempt <= 30; attempt++) {
     if (!page.ok || !manifest.ok) throw new Error(`HTTP ${page.status}/${manifest.status}`);
     const html = await page.text();
     const data = await manifest.json();
-    if (!html.includes('BravoKurt Football') || !Array.isArray(data.icons) || !data.icons.some(icon => icon.src === '/icon.svg')) {
+    if (!html.includes('BravoScore') || !Array.isArray(data.icons) || !data.icons.some(icon => icon.src === '/icon-512.png' || icon.src === '/icon.svg')) {
       throw new Error('The new release is not visible on the production CDN yet');
     }
     const icon = await fetch(base + '/icon.svg', { cache: 'no-store', signal: AbortSignal.timeout(10000) });

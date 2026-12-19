@@ -39,7 +39,7 @@ const outputs = [
 
 for (const asset of outputs) {
   await sharp(asset.input, { density: 192 })
-    .resize(asset.width, asset.height, { fit: 'contain', background: '#07111f' })
+    .resize(asset.width, asset.height, { fit: 'contain', background: '#0b0f14' })
     .png({ compressionLevel: 9 })
     .toFile(asset.output);
   const metadata = await sharp(asset.output).metadata();
@@ -48,3 +48,21 @@ for (const asset of outputs) {
   }
   process.stdout.write(`Generated ${asset.label}: ${metadata.width}x${metadata.height} PNG\n`);
 }
+
+const maskableInner = 410;
+const maskablePad = Math.round((512 - maskableInner) / 2);
+const maskableIcon = await sharp(resolve(publicDir, 'icon.svg'), { density: 192 })
+  .resize(maskableInner, maskableInner, { fit: 'contain', background: '#0b0f14' })
+  .png()
+  .toBuffer();
+await sharp({
+  create: { width: 512, height: 512, channels: 4, background: '#0b0f14' }
+})
+  .composite([{ input: maskableIcon, left: maskablePad, top: maskablePad }])
+  .png({ compressionLevel: 9 })
+  .toFile(resolve(publicDir, 'icon-512-maskable.png'));
+const maskableMeta = await sharp(resolve(publicDir, 'icon-512-maskable.png')).metadata();
+if (maskableMeta.width !== 512 || maskableMeta.height !== 512 || maskableMeta.format !== 'png') {
+  throw new Error('Invalid generated asset: PWA 512px maskable icon');
+}
+process.stdout.write(`Generated PWA 512px maskable icon: ${maskableMeta.width}x${maskableMeta.height} PNG\n`);

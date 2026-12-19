@@ -1,6 +1,6 @@
-// BravoKurt service worker: instant repeat visits (stale-while-revalidate app shell).
-const CACHE = 'bravokurt-shell-v12';
-const CORE = ['/', '/manifest.webmanifest', '/favicon.svg', '/icon.svg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
+// BravoScore service worker: instant repeat visits (stale-while-revalidate app shell).
+const CACHE = 'bravoscore-shell-v13';
+const CORE = ['/', '/manifest.webmanifest', '/favicon.svg', '/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-512-maskable.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
@@ -19,6 +19,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith('/yt/')) return;
+  if (url.pathname === '/sw.js') return;
   const isPage = request.mode === 'navigate' || url.pathname === '/';
   const key = isPage ? '/' : request;
   event.respondWith(
