@@ -7,6 +7,7 @@
 //  - The official NWFL website (WordPress REST API, CORS open) for match previews and wraps.
 import { teamsSimilar, safeISODate, normalizeTeamName } from './football-data.js';
 import { s365TeamImage } from './rich-sources.js';
+import { safeNwflUrl } from './safe.js';
 
 const arr=v=>Array.isArray(v)?v:[];
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null};
@@ -128,11 +129,11 @@ export function nwflPostsToArticles(posts,home,away,kickoffISO){
   const i=paras.indexOf(both[0]??either[0]);
   const pick=i>=0?paras.slice(i,i+3).filter(x=>either.includes(x)||x===paras[i]):either.slice(0,3);
   const title=decode(p.title?.rendered);
-  out.push({title,date:p.date,link:p.link,paras:pick.slice(0,3),kind:/preview/i.test(title)?'Preview':/wrap|report|beat|win|draw|share|held|stun/i.test(title)?'Report':'News',source:'NWFL (official)'});
+  out.push({title,date:p.date,link:safeNwflUrl(p.link),paras:pick.slice(0,3),kind:/preview/i.test(title)?'Preview':/wrap|report|beat|win|draw|share|held|stun/i.test(title)?'Report':'News',source:'NWFL (official)'});
  }
  return out.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
 }
-export function nwflLatest(posts,n=4){return arr(posts).slice(0,n).map(p=>({title:decode(p.title?.rendered),date:p.date,link:p.link}))}
+export function nwflLatest(posts,n=4){return arr(posts).slice(0,n).map(p=>({title:decode(p.title?.rendered),date:p.date,link:safeNwflUrl(p.link)}))}
 export const isNigerianWomen=m=>/nigeria/i.test(String(m._country||'')+' '+String(m._league||''))&&/women|nwfl/i.test(String(m._league||''));
 
 // A short written report or preview built only from the published data (no invented facts).

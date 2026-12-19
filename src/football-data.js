@@ -324,5 +324,7 @@ export function findMatchVideos(videos,match){
  }).filter(x=>x.score>0).sort((x,y)=>y.score-x.score||Date.parse(y.v.published)-Date.parse(x.v.published)).slice(0,4).map(x=>x.v);
 }
 export function youtubeEmbedUrl(id,autoplay=true){
- return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0&modestbranding=1&playsinline=1'+(autoplay?'&autoplay=1':'');
+ const safe=/^[\w-]{6,20}$/.test(String(id||''))?String(id):'';
+ if(!safe)return 'about:blank';
+ return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(safe)+'?rel=0&modestbranding=1&playsinline=1'+(autoplay?'&autoplay=1':'');
 }

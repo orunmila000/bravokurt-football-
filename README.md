@@ -1,4 +1,4 @@
-# BravoKurt Football
+# BravoScore
 
 **The game, in full.** A football-first live-score and match-centre website, built mobile-first as a progressive web app. A product of WESTIFAKAY TECHNOLOGIES.
 
@@ -13,6 +13,7 @@
 - West Africa Time (WAT) dates and kickoff times; old "live" statuses are treated as finished after 4 hours.
 - Small, quota-safe browser cache (`bk3:` keys) and a service worker that keeps the app shell available offline.
 - AdSense site verification (`ca-pub-6970537642038965`), ads.txt, SEO meta, JSON-LD, sitemap and robots.txt.
+- Installable PWA: web manifest, maskable icons, Apple touch icon, theme colours and service worker registration.
 - Unit tests (node:test) and Playwright browser tests with mocked feeds.
 
 ## Run locally
@@ -32,7 +33,7 @@ npm run build
 npm run preview
 ```
 
-GitHub Actions runs the regression tests, browser tests and production build on pushes to `main`.
+GitHub Actions runs the regression tests, browser tests and production build on pushes and pull requests to `main`. After a merge to `main`, CI also waits for the Render release and re-runs the browser tests against production.
 
 ## Data coverage and source terms
 
@@ -53,10 +54,11 @@ No paid API keys are used. Coverage of lineups, statistics and highlights depend
 - Render build command: `npm install --include=dev && npm run build`
 - Render publish directory: `dist`
 - Render rewrite rule (needed for highlights): `/yt/:cid` → `https://www.youtube.com/feeds/videos.xml?channel_id=:cid` (type Rewrite). In development, `vite.config.js` proxies `/yt` the same way.
+- Security headers for production are listed in `render.yaml`. If this static site was created in the Render Dashboard rather than from a Blueprint, copy those headers into **Settings → Headers**. Render already redirects HTTP to HTTPS and issues TLS certificates.
 
 ## Project identity
 
-Independent BravoKurt Football project by WESTIFAKAY TECHNOLOGIES. Not connected to any other product or repository.
+Independent BravoScore project by WESTIFAKAY TECHNOLOGIES. Not connected to any other product or repository.
 
 ### Extra free sources (round 4)
 - SportScore team widget (/api/widget/team/, CORS open): each team's recent results, used for "Last matches", form and a head-to-head built from both teams' histories when no richer source covers the fixture (small leagues such as the Nigeria Women's Football League).

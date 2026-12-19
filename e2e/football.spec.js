@@ -296,14 +296,26 @@ test('ESPN keeps scores working when SportScore is down', async ({ page }) => {
 test('footer shows only the company credit, AdSense and SEO tags stay', async ({ page }) => {
   await mockFeeds(page);
   await page.goto('/');
+  await expect(page).toHaveTitle(/BravoScore/);
+  await expect(page.locator('.brand-name')).toContainText('BravoScore');
   const footer = page.locator('footer');
+  await expect(footer).toContainText('BravoScore');
   await expect(footer).toContainText('A product of WESTIFAKAY TECHNOLOGIES');
   await expect(footer.locator('a[href^="mailto:"], a[href*="wa.me"], a[href^="tel:"]')).toHaveCount(0);
   const html = await page.content();
   expect(html).not.toMatch(/wa\.me|mailto:|tel:/);
+  expect(html).not.toMatch(/BravoKurt/);
   await expect(page.locator('meta[name="google-adsense-account"]')).toHaveAttribute('content', 'ca-pub-6970537642038965');
+  await expect(page.locator('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /onrender\.com/);
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.webmanifest');
   await expect(page.locator('h1')).toHaveCount(1);
+  const manifest = await page.request.get('/manifest.webmanifest');
+  expect(manifest.ok()).toBeTruthy();
+  const data = await manifest.json();
+  expect(data.name).toBe('BravoScore');
+  expect(data.short_name).toBe('BravoScore');
+  expect(data.icons.some(icon => icon.src === '/icon-512.png')).toBeTruthy();
 });
 
 test('Live tab shows only live games and the Finished chip shows only finished ones', async ({ page }) => {
